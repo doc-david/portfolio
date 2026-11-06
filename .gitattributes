@@ -9,3 +9,28 @@
 *.pdf binary
 *.mp4 binary
 *.pptx binary
+
+# The project's files (was its project-files drawer): media, documents and archives go through Git LFS.
+# Scoped to files/ only, so nothing the site or the code serves ends up as an LFS pointer.
+files/**/*.[mM][pP]4 filter=lfs diff=lfs merge=lfs -text
+files/**/*.[mM][oO][vV] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[wW][eE][bB][mM] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[mM][kK][vV] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[mM][pP]3 filter=lfs diff=lfs merge=lfs -text
+files/**/*.[wW][aA][vV] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[mM]4[aA] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[fF][lL][aA][cC] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[oO][gG][gG] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[pP][dD][fF] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[pP][pP][tT][xX] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[kK][eE][yY] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[pP][sS][dD] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[aA][iI] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[fF][iI][gG] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[bB][lL][eE][nN][dD] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[fF][bB][xX] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[rR][bB][xX][lL] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[rR][bB][xX][mM] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[zZ][iI][pP] filter=lfs diff=lfs merge=lfs -text
+files/**/*.7[zZ] filter=lfs diff=lfs merge=lfs -text
+files/**/*.[rR][aA][rR] filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,1145 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Persona UI Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Martian+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one ~68ch reading column; each game opens a full-width grid of black-and-white demo stages, so shape and timing are the only things being judged */
+:root {
+  --paper: #eceef1;
+  --paper-2: #e2e5e9;
+  --ink: #121417;
+  --ink-2: #4a4f57;
+  --rule: #c5cad1;
+  --stage: #fbfbfc;
+  --stage-2: #dde0e5;
+  --stage-ink: #121417;
+  --plate: #121417;
+  --plate-ink: #fbfbfc;
+  --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "Martian Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --snap: cubic-bezier(.2, 1.7, .4, 1);
+  --drift: cubic-bezier(0, .55, .45, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1113; --paper-2: #16191c; --ink: #e8eaed; --ink-2: #a2a8b1; --rule: #2b3036;
+    --stage: #1b1e22; --stage-2: #2c3137; --stage-ink: #e8eaed; --plate: #e8eaed; --plate-ink: #121417;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1113; --paper-2: #16191c; --ink: #e8eaed; --ink-2: #a2a8b1; --rule: #2b3036;
+  --stage: #1b1e22; --stage-2: #2c3137; --stage-ink: #e8eaed; --plate: #e8eaed; --plate-ink: #121417;
+  color-scheme: dark;
+}
+
+body { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); }
+.wrap { max-width: 74rem; margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); padding-block: clamp(32px, 6vw, 72px) 72px; }
+.col { max-width: 68ch; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+code { font: 400 .82em/1.4 var(--mono); background: var(--paper-2); padding: .1em .35em; border-radius: 3px; }
+
+/* Masthead */
+.masthead { display: grid; gap: 1.25rem; margin-bottom: clamp(40px, 7vw, 80px); }
+.title { margin: 0; font: 900 clamp(2.6rem, 8.5vw, 5.6rem)/.95 var(--display); font-stretch: 118%; letter-spacing: -.03em; }
+.title-plate {
+  display: inline-block; background: var(--plate); color: var(--plate-ink);
+  padding: .06em .2em .12em; margin-right: .08em; rotate: -4deg;
+  clip-path: polygon(0 7%, 100% 0, 97% 100%, 2% 92%);
+}
+.dek { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.3rem); line-height: 1.5; }
+.meta { margin: 0; font: 400 .78rem/1.6 var(--mono); color: var(--ink-2); }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0; padding: 0; list-style: none; font-size: .9rem; color: var(--ink-2); }
+
+.tag { display: inline-block; font: 500 .62rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: .32em .5em .28em; border: 1px solid var(--rule); border-radius: 2px; color: var(--ink-2); vertical-align: .12em; text-decoration: none; }
+
+/* Sections */
+section { padding-block: clamp(40px, 6vw, 72px); border-top: 1px solid var(--rule); }
+.sec-head { display: grid; gap: .4rem; margin-bottom: 1.6rem; }
+.sec-head h2 { margin: 0; font: 850 clamp(1.9rem, 5vw, 3rem)/1 var(--display); font-stretch: 112%; letter-spacing: -.02em; }
+.sec-meta { margin: 0; font: 400 .78rem/1.6 var(--mono); color: var(--ink-2); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem 3rem; margin-bottom: 2.5rem; }
+.facts > div { min-width: 0; }
+.facts h3, .sub { margin: 0 0 .6rem; font: 700 .72rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.facts ul, .plain { margin: 0; padding-left: 1.1rem; display: grid; gap: .55rem; }
+.shared { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.5rem 2.5rem; }
+.shared li { min-width: 0; border-top: 3px solid var(--ink); padding-top: .8rem; }
+.shared strong { display: block; font: 800 1.15rem/1.2 var(--display); font-stretch: 108%; margin-bottom: .35rem; }
+
+/* Demo cards */
+.demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 2rem 1.75rem; }
+.demo { margin: 0; display: grid; gap: .9rem; align-content: start; min-width: 0; }
+.demo figcaption { display: grid; gap: .45rem; }
+.demo h4 { margin: 0; font: 800 1.2rem/1.15 var(--display); font-stretch: 108%; }
+.demo p { margin: 0; font-size: .97rem; }
+.spec { font: 400 .72rem/1.65 var(--mono) !important; color: var(--ink-2); }
+.borrow { padding-left: .8rem; border-left: 1px solid var(--ink); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.btn {
+  font: 700 .82rem/1 var(--body); color: var(--ink); background: transparent;
+  border: 1.5px solid var(--ink); padding: .62rem .9rem; min-height: 40px; cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); padding-right: 1.15rem;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.hint { font: 400 .72rem/1.4 var(--mono); color: var(--ink-2); }
+
+.stage { position: relative; aspect-ratio: 4 / 3; max-width: 100%; background: var(--stage); color: var(--stage-ink); overflow: hidden; border: 1px solid var(--rule); container-type: inline-size; }
+.stage svg { display: block; width: 100%; height: 100%; }
+
+/* A: P5 angled word column */
+.p5-guide { position: absolute; inset: 0; pointer-events: none; }
+.p5-guide line { stroke: var(--stage-ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.p5-list { position: absolute; inset: 9% 6% 8% 6%; margin: 0; padding: 0; list-style: none; display: grid; align-content: space-evenly; }
+.p5-item {
+  position: relative; isolation: isolate; display: inline-block; margin-left: var(--x);
+  rotate: var(--r); transform-origin: left center;
+  font: 900 clamp(1.3rem, 8.5cqi, 2.4rem)/1 var(--display); font-stretch: 115%; letter-spacing: -.02em;
+  color: var(--stage-ink); background: none; border: 0; padding: .14em .42em .2em; cursor: pointer; white-space: nowrap;
+  transition: scale 140ms var(--snap);
+}
+.p5-item .plate { position: absolute; inset: -12% -6% -14% -6%; width: 112%; height: 126%; z-index: -1; scale: 0; transition: scale 120ms var(--snap); }
+.p5-item .plate polygon { fill: var(--plate); }
+.p5-item.is-on { scale: 1.16; color: var(--plate-ink); }
+.p5-item.is-on .plate { scale: 1; }
+.p5-item:focus-visible { outline-color: var(--stage-ink); }
+
+/* B: shatter */
+.shatter .shards polygon { transform-box: fill-box; transform-origin: center; }
+.shatter .cracks polyline { fill: none; stroke-width: 1.6; stroke-linejoin: round; }
+.shatter .next { transform-box: fill-box; transform-origin: center; }
+
+/* C: jitter vs held frames */
+.duo { display: grid; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; gap: 6%; padding: 6%; }
+.duo-cell { display: grid; justify-items: center; gap: .7rem; width: 100%; }
+.breath { width: 100%; aspect-ratio: 1.25; display: grid; place-items: center; background: var(--plate); color: var(--plate-ink); rotate: -5deg; text-align: center; font: 800 clamp(.8rem, 4.2cqi, 1.05rem)/1.15 var(--display); font-stretch: 110%; padding: 8%; clip-path: polygon(2% 4%, 98% 0%, 96% 100%, 0% 94%); }
+.breath.held { animation: breathe 1s steps(1, end) infinite; }
+.duo-label { font: 400 .66rem/1.3 var(--mono); color: var(--ink-2); text-align: center; }
+.duo.is-paused .breath.held { animation-play-state: paused; }
+@keyframes breathe {
+  0%   { clip-path: polygon(2% 4%, 98% 0%, 96% 100%, 0% 94%); }
+  25%  { clip-path: polygon(0% 2.5%, 99% 1.5%, 97.5% 98.5%, 1.5% 95.5%); }
+  50%  { clip-path: polygon(1.5% 5%, 97% 1%, 95% 99%, 0.5% 93%); }
+  75%  { clip-path: polygon(3% 3%, 99.5% 0.5%, 96.5% 98%, 1% 96%); }
+}
+
+/* D: P3R cascading bars + cursor */
+.p3-sway { position: absolute; inset: 10% 8% 10% 4%; }
+.p3-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 7%; height: 100%; align-content: center; }
+.p3-bar {
+  position: relative; display: block; margin-left: var(--x); width: 64%;
+  rotate: var(--r); transform-origin: left bottom;
+  font: 800 clamp(.95rem, 5.4cqi, 1.5rem)/1 var(--display); font-stretch: 108%; text-align: left;
+  color: var(--stage-ink); background: var(--stage-2); border: 0; padding: .42em 1.2em .42em 1.1em; cursor: pointer;
+  clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
+  transition: background-color 160ms linear, color 160ms linear;
+}
+.p3-bar.is-on { background: var(--plate); color: var(--plate-ink); }
+.p3-bar:focus-visible { outline: none; text-decoration: underline; text-underline-offset: .2em; }
+.p3-cursor { position: absolute; left: 0; top: 0; pointer-events: none; transform-origin: 0 0; }
+.p3-arrow { position: absolute; left: -26px; top: -28px; width: 22px; height: 26px; background: var(--stage-ink); clip-path: polygon(0 0, 100% 50%, 0 100%); transform-origin: 100% 50%; }
+.p3-line { position: absolute; left: 0; top: 3px; width: 100px; height: 5px; background: var(--stage-ink); clip-path: polygon(0 0, 100% 40%, 100% 100%, 0 100%); transform-origin: 0 0; }
+.bubbles { position: absolute; inset: 0; pointer-events: none; }
+.bubbles span { position: absolute; bottom: -12%; width: var(--s); aspect-ratio: 1; border: 1.5px solid var(--stage-2); border-radius: 50%; left: var(--l); animation: rise var(--d) linear infinite; animation-delay: var(--dl); }
+@keyframes rise { from { translate: 0 0; opacity: 0; } 15% { opacity: 1; } to { translate: 12px -480%; opacity: 0; } }
+.swaying { animation: sway 7s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { rotate: -.6deg; translate: 0 0; } 50% { rotate: .6deg; translate: 0 3px; } }
+
+/* E: blot */
+.blot-panel { position: absolute; inset: 0; display: grid; place-items: center; font: 900 clamp(1.6rem, 10cqi, 2.8rem)/1 var(--display); font-stretch: 112%; letter-spacing: -.02em; }
+.blot-panel span { rotate: -6deg; }
+.blot-base, .blot-next { background: var(--stage); color: var(--stage-ink); }
+.blot-next { visibility: hidden; }
+.blot-ink { position: absolute; inset: 0; visibility: hidden; filter: url(#blot-wobble); }
+.blot-ink i { position: absolute; width: 260%; aspect-ratio: 1; border-radius: 50%; background: var(--plate); translate: -50% -50%; scale: 0; }
+
+/* G: P4R status ring */
+.ring .ring-g { transform-box: view-box; transform-origin: 262px 170px; }
+.ring .ring-dash { fill: none; stroke: var(--stage-ink); stroke-width: 10; stroke-dasharray: 2 9; }
+.ring .ring-line { fill: none; stroke: var(--stage-ink); stroke-width: 2; }
+.ring .ring-fill { fill: var(--stage-2); stroke: var(--stage-ink); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.ring .ring-head { font: 900 17px var(--display); font-stretch: 120%; letter-spacing: .32em; fill: var(--stage-ink); }
+.ring .ring-panel { transform-box: fill-box; transform-origin: center; }
+.ring .panel-bg { fill: var(--plate); }
+.ring .panel-title { font: 900 17px var(--display); font-stretch: 112%; fill: var(--plate-ink); }
+.ring .row-bar { fill: var(--stage); }
+.ring .row-k { font: 700 9.5px var(--body); fill: var(--stage-ink); }
+.ring .row-v { font: 400 9.5px var(--mono); fill: var(--stage-ink); }
+.ring .pill { fill: var(--plate); }
+.ring .pill-text { font: 800 12px var(--display); font-stretch: 110%; fill: var(--plate-ink); text-anchor: middle; }
+
+/* H: P4R screen wall */
+.wall-stage { display: grid; place-items: center; perspective: 720px; }
+.wall { position: relative; width: 84%; aspect-ratio: 16 / 9; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 3.2%; transform: rotateY(-20deg) rotateX(6deg); transform-style: preserve-3d; }
+.screen { position: relative; background: var(--plate); border-radius: 16% / 22%; perspective: 260px; }
+.screen-face { position: absolute; inset: 7%; border-radius: 13% / 19%; overflow: hidden; background: var(--stage-2); }
+.screen-img { position: absolute; display: grid; place-items: center; color: var(--stage-ink); font-family: var(--display); font-weight: 900; font-stretch: 115%; letter-spacing: -.02em; white-space: nowrap; }
+.screen-img span { rotate: -6deg; }
+
+/* K: your mix */
+.mix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2rem 3rem; align-items: start; }
+.mix-grid > * { min-width: 0; }
+.verdict { display: grid; gap: .9rem; }
+.verdict p { margin: 0; }
+.verdict ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .5rem; }
+.mix-layer { position: absolute; inset: 0; background: var(--stage); }
+.mix-page { visibility: hidden; display: grid; place-items: center; align-content: center; gap: 1.2rem; }
+.mix-page-title { font: 900 clamp(1.6rem, 10cqi, 2.8rem)/1 var(--display); font-stretch: 115%; letter-spacing: -.02em; rotate: -5deg; }
+.mix-page .btn { color: var(--stage-ink); border-color: var(--stage-ink); }
+.mix-page .btn:hover { background: var(--stage-ink); color: var(--stage); }
+.mix-ink { position: absolute; inset: 0; visibility: hidden; filter: url(#blot-wobble); }
+.mix-ink i { position: absolute; width: 260%; aspect-ratio: 1; border-radius: 50%; background: var(--plate); translate: -50% -50%; scale: 0; }
+.mix-body { position: absolute; inset: 11% 8% 11% 9%; }
+.mix-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 7%; height: 100%; align-content: center; }
+.mix-bar {
+  position: relative; isolation: isolate; display: block; margin-left: var(--x); width: 64%;
+  rotate: var(--r); transform-origin: left bottom;
+  font: 800 clamp(.95rem, 5.4cqi, 1.5rem)/1 var(--display); font-stretch: 110%; text-align: left; white-space: nowrap;
+  color: var(--stage-ink); background: none; border: 0; padding: .42em 1.2em .42em 1.1em; cursor: pointer;
+  transition: scale 120ms var(--snap);
+}
+.mix-bar::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--stage-2); clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
+.mix-bar .plate { position: absolute; inset: -14% -5% -16% -3%; width: 108%; height: 130%; z-index: -1; scale: 0; transition: scale 120ms var(--snap); }
+.mix-bar .plate polygon { fill: var(--plate); }
+.mix-bar.is-on { scale: 1.06; color: var(--plate-ink); }
+.mix-bar.is-on::before { opacity: 0; }
+.mix-bar.is-on .plate { scale: 1; animation: breathe 1s steps(1, end) infinite; }
+.mix-bar:focus-visible { outline: none; text-decoration: underline; text-underline-offset: .2em; }
+.mix-cursor { position: absolute; left: 0; top: 0; pointer-events: none; transform-origin: 0 0; }
+
+/* Table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); }
+table { border-collapse: collapse; width: 100%; min-width: 46rem; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: .8rem 1rem; border-bottom: 1px solid var(--rule); }
+thead th { font: 700 .72rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); background: var(--paper-2); }
+tbody th { font: 800 .98rem/1.25 var(--display); font-stretch: 108%; width: 9rem; }
+tbody tr:last-child > * { border-bottom: 0; }
+
+/* Borrow list + sources */
+.borrow-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.4rem; max-width: 72ch; }
+.borrow-list li { display: grid; gap: .3rem; }
+.borrow-list strong { font: 800 1.12rem/1.25 var(--display); font-stretch: 108%; }
+.sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem 3rem; font-size: .9rem; }
+.sources > div { min-width: 0; }
+.sources ul { margin: 0; padding-left: 1rem; display: grid; gap: .45rem; overflow-wrap: anywhere; }
+footer { padding-top: 2rem; border-top: 1px solid var(--rule); font: 400 .74rem/1.7 var(--mono); color: var(--ink-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .breath.held, .bubbles span, .swaying { animation: none; }
+  .p5-item, .p5-item .plate, .mix-bar, .mix-bar .plate { transition: none; }
+  .mix-bar.is-on .plate { animation: none; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="blot-wobble" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7"/>
+    <feDisplacementMap in="SourceGraphic" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="wrap">
+  <header class="masthead">
+    <h1 class="title"><span class="title-plate">Persona</span> UI Study</h1>
+    <p class="dek col">How Persona 5, Persona 3 Reload and Persona 4 Revival shape and move their menus, and which parts your portfolio could borrow. Colors and fonts are left out on purpose: every demo runs in plain black and white, using your portfolio's own page names.</p>
+    <p class="meta">Researched 11 Oct 2026 · Persona 4 Revival releases 18 Feb 2027, so its notes come from trailers and demo builds · <a href="#mix">Jump to your mix</a></p>
+    <ul class="legend" aria-label="Source tags">
+      <li><span class="tag">dev</span> developer or official source</li>
+      <li><span class="tag">3p</span> third-party write-up or recreation</li>
+      <li><span class="tag">obs</span> read from official screenshots or footage</li>
+    </ul>
+  </header>
+
+  <section aria-labelledby="shared-h">
+    <div class="sec-head"><h2 id="shared-h">What all three share</h2></div>
+    <ul class="shared">
+      <li><strong>Every menu is built by hand</strong>Director Katsura Hashino said each Persona 5 menu runs as "a whole separate program", and the angled layouts were "impossible to read at first" and took "lots of tweaking". <span class="tag">dev</span></li>
+      <li><strong>Input answers instantly</strong>Menus pop up "without any lag" because their data stays in memory. Persona 3 Reload kept that as a hard requirement. Decoration plays after the response, never before it. <span class="tag">dev</span></li>
+      <li><strong>Line, angle and light rank things</strong>Persona 5 avoided secondary colors on purpose, so geometry, a guiding line and lighting had to set the hierarchy. <span class="tag">dev</span></li>
+      <li><strong>The character is part of the menu</strong>Persona 5's hero strikes and holds a pose per item, Persona 3 Reload's never stops moving, and Revival pops up a face shot. <span class="tag">dev</span> <span class="tag">obs</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="p5-h">
+    <div class="sec-head">
+      <h2 id="p5-h">Persona 5</h2>
+      <p class="sec-meta">2016, Royal 2019 · art director and lead UI designer Masayoshi Sutoh · concept: "pop punk"</p>
+    </div>
+    <div class="facts">
+      <div>
+        <h3>Geometry</h3>
+        <ul>
+          <li>Irregular quadrilaterals layered as stacked plates, halftone silhouettes, and ransom-note words built from cut-out letters. <span class="tag">3p</span></li>
+          <li>No tidy rectangles. Masahiro Sakurai called the layout "unconventionally cluttered". <span class="tag">3p</span></li>
+          <li>The pause menu is a column of words, each at its own angle, stepping left as the list goes down, with the hero posing on the other side. <span class="tag">3p</span></li>
+          <li>When the menu opens, a white line is drawn through the center to guide the eye. Deeper menus change layout and angle, so you always know how deep you are. <span class="tag">dev</span></li>
+          <li>Battle commands sit in a ring around the active character, mapped to controller buttons. <span class="tag">3p</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Motion</h3>
+        <ul>
+          <li>"Gorgeous yet speedy movements": every menu entry is animated. <span class="tag">3p</span> <span class="tag">dev</span></li>
+          <li>Each pause-menu item triggers its own pose, and the highlighted item grows. Menus "bounce and jump". <span class="tag">3p</span></li>
+          <li>Combat menus "snap-shift". The All-Out Attack shatters the screen into shards, and ambushes pulse at the screen edges. <span class="tag">3p</span></li>
+          <li>At rest the menus keep "a lazy pulsing energy". Nothing sits completely still. <span class="tag">3p</span></li>
+          <li>Sound designer Kenichi Tsuchiya's rule: "If it moves, it'll make a sound." <span class="tag">dev</span></li>
+          <li>No official angles, frame counts or easing curves have been published.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="demos">
+      <figure class="demo">
+        <div class="stage" data-demo="p5menu">
+          <svg class="p5-guide" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><line x1="-10" y1="34" x2="410" y2="268" pathLength="100" stroke-dasharray="100"/></svg>
+          <ul class="p5-list" aria-label="Demo menu">
+            <li><button class="p5-item" style="--x:22%;--r:-9deg"><svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 0,100"/></svg>Home</button></li>
+            <li><button class="p5-item" style="--x:15%;--r:-4deg"><svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 0,100"/></svg>Doctor's Brew</button></li>
+            <li><button class="p5-item" style="--x:8%;--r:-12deg"><svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 0,100"/></svg>Buff Life</button></li>
+            <li><button class="p5-item" style="--x:2%;--r:-6deg"><svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 0,100"/></svg>Resume</button></li>
+          </ul>
+        </div>
+        <figcaption>
+          <h4>Angled word column</h4>
+          <p>Every word sits at its own angle, stepping left down the list. Selecting a word stamps a jagged plate behind it and the word grows. Opening draws the guide line first, then slams the words in 40ms apart.</p>
+          <p class="spec">words in 260ms, 40ms apart · plate 120ms with overshoot · angles −4° to −12° are my picks; none are published</p>
+          <p class="borrow">Your four nav links are the right size for this. Shrink the angles on phones.</p>
+          <div class="controls"><button class="btn" data-play="p5menu">Replay</button><span class="hint">hover, tap or ↑ ↓</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="demo">
+        <div class="stage" data-demo="shatter">
+          <svg class="shatter" viewBox="0 0 400 300" role="img" aria-label="A page breaking into shards and revealing the next page">
+            <defs>
+              <pattern id="shatter-old" patternUnits="userSpaceOnUse" x="0" y="0" width="400" height="300">
+                <rect id="shatter-old-bg" width="400" height="300"/>
+                <text id="shatter-old-text" x="200" y="165" text-anchor="middle" transform="rotate(-8 200 150)" style="font:900 38px var(--display);font-stretch:112%">Home</text>
+              </pattern>
+            </defs>
+            <g class="next">
+              <rect id="shatter-next-bg" width="400" height="300"/>
+              <text id="shatter-next-text" x="200" y="165" text-anchor="middle" transform="rotate(-8 200 150)" style="font:900 38px var(--display);font-stretch:112%">Home</text>
+            </g>
+            <g class="shards"></g>
+            <g class="cracks"></g>
+          </svg>
+        </div>
+        <figcaption>
+          <h4>Shatter cut</h4>
+          <p>The All-Out Attack breaks the screen into shards. Here the old page cracks for about 90ms, then the pieces fly off and the next page settles in.</p>
+          <p class="spec">crack holds 90ms · shards 380–460ms, accelerating · next page settles in 300ms</p>
+          <p class="borrow">Save this for one big moment, like opening a case study, not every click.</p>
+          <div class="controls"><button class="btn" data-play="shatter">Break</button></div>
+        </figcaption>
+      </figure>
+
+      <figure class="demo">
+        <div class="stage duo" data-demo="breath">
+          <div class="duo-cell"><div class="breath jitter">Random<br>corners</div><span class="duo-label">re-randomized every 120ms</span></div>
+          <div class="duo-cell"><div class="breath held">Held<br>frames</div><span class="duo-label">4 shapes held 250ms each</span></div>
+        </div>
+        <figcaption>
+          <h4>Jitter vs. held frames</h4>
+          <p>Recreations that re-randomize the corners constantly (left) read as noise. Holding each shape for a few frames and moving the corners only 1–2% (right) gives the "lazy pulsing" feel.</p>
+          <p class="spec">left: ±4% every 120ms · right: 4 keyframes, steps(1), 1s loop, ±1.5%</p>
+          <p class="borrow">One breathing plate behind a heading is plenty.</p>
+          <div class="controls"><button class="btn" data-play="breath" aria-pressed="false">Pause</button></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="p3-h">
+    <div class="sec-head">
+      <h2 id="p3-h">Persona 3 Reload</h2>
+      <p class="sec-meta">2024 · art director Tomohiro Kumagai, previously a UI designer on Persona 5 · concept: "sinking into one's own heart"</p>
+    </div>
+    <div class="facts">
+      <div>
+        <h3>Geometry</h3>
+        <ul>
+          <li>Stacked parallelogram and trapezoid bars that cascade, each row set further right than the one above. <span class="tag">obs</span></li>
+          <li>Words at individual angles again, beside a protagonist sinking upside down. That model was built only for the menu. <span class="tag">dev</span> <span class="tag">3p</span></li>
+          <li>The cursor is a pair of triangles that rotate to each item's angle and stretch to its width. <span class="tag">3p</span></li>
+          <li>Huge cropped character art, headings set as ring text or steep diagonals, numerals in small diamonds, and a mirror shard on the Status screen. <span class="tag">obs</span> <span class="tag">3p</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Motion</h3>
+        <ul>
+          <li>Shimmer "as if underwater" and sparkle "like glass". <span class="tag">dev</span></li>
+          <li>The protagonist never stops moving, unlike Persona 5's held poses. Getting that motion right took until the end of development. <span class="tag">dev</span></li>
+          <li>A "calmer ebb and flow": bubbles, moving light, and swaying text on unselected items. <span class="tag">3p</span></li>
+          <li>Opening uses about 10 hand-drawn mask frames held around 50ms each. Going back uses round, wavy blots in two staggered layers, and text fades in while moving down, one item after another. <span class="tag">3p</span> (recreation estimates)</li>
+          <li>Layouts were prototyped, because some "that seem good at first glance" turned out unreadable. <span class="tag">dev</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="demos">
+      <figure class="demo">
+        <div class="stage" data-demo="p3menu">
+          <div class="bubbles" aria-hidden="true">
+            <span style="--s:14px;--l:12%;--d:11s;--dl:-2s"></span>
+            <span style="--s:9px;--l:34%;--d:9s;--dl:-6s"></span>
+            <span style="--s:18px;--l:71%;--d:13s;--dl:-4s"></span>
+            <span style="--s:7px;--l:86%;--d:8s;--dl:-1s"></span>
+            <span style="--s:11px;--l:55%;--d:10s;--dl:-8s"></span>
+          </div>
+          <div class="p3-sway">
+            <ul class="p3-list" aria-label="Demo menu">
+              <li><button class="p3-bar" style="--x:0%;--r:-3deg">Home</button></li>
+              <li><button class="p3-bar" style="--x:8%;--r:-6deg">Doctor's Brew</button></li>
+              <li><button class="p3-bar" style="--x:16%;--r:-2deg">Buff Life</button></li>
+              <li><button class="p3-bar" style="--x:24%;--r:-5deg">Resume</button></li>
+            </ul>
+            <div class="p3-cursor" aria-hidden="true"><span class="p3-arrow"></span><span class="p3-line"></span></div>
+          </div>
+        </div>
+        <figcaption>
+          <h4>Cascading bars and a turning cursor</h4>
+          <p>Each row sits further right than the one above. The two-part cursor turns to each bar's angle and stretches to its width, twitching now and then, while the whole menu drifts slightly.</p>
+          <p class="spec">cursor 200ms, circular ease-out · bars in 380ms, 70ms apart · sway ±0.6° over 7s</p>
+          <p class="borrow">The calmer option for your nav: it shows where you are without shouting.</p>
+          <div class="controls"><button class="btn" data-play="p3menu">Replay</button><span class="hint">hover, tap or ↑ ↓</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="demo">
+        <div class="stage" data-demo="blot">
+          <div class="blot-panel blot-base"><span>Home</span></div>
+          <div class="blot-ink" aria-hidden="true"><i></i></div>
+          <div class="blot-panel blot-next" aria-hidden="true"><span>Doctor's Brew</span></div>
+        </div>
+        <figcaption>
+          <h4>Blot transition</h4>
+          <p>Going back in Persona 3 Reload uses round, wavy blots in two layers, the second starting a beat later. Compare ten held frames with a smooth curve.</p>
+          <p class="spec">500ms · second layer starts 90ms later · held mode: steps(10), about 50ms per frame</p>
+          <p class="borrow">A good fit for page changes using cross-document View Transitions.</p>
+          <div class="controls"><button class="btn" data-play="blot">Play</button><button class="btn" data-toggle="blot" aria-pressed="true">Held frames</button></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="p4-h">
+    <div class="sec-head">
+      <h2 id="p4-h">Persona 4 Revival</h2>
+      <p class="sec-meta">releases 18 Feb 2027 · art director Akane Kabayashi · notes from the June 2026 trailer, GameSpot's menu walkthrough and demo builds; the UI may still change</p>
+    </div>
+    <div class="facts">
+      <div>
+        <h3>Geometry</h3>
+        <ul>
+          <li>Rings and discs frame the main screens. Status sits in a big disc of concentric rings with the heading curved along the top, holding a tilted, rounded data panel. Social Stats puts a pentagon chart inside the same kind of disc. <span class="tag">obs</span></li>
+          <li>The pause menu runs along a tilted band that carries a photo, with the menu words stacked diagonally beside a two-tone character cut-out. <span class="tag">obs</span></li>
+          <li>Walls of rounded TV screens stand in 3D space, with one image spanning across their bezels. <span class="tag">obs</span></li>
+          <li>Huge serif words ("Equip", "Skill", "Persona") sit behind the content as watermarks, and data rides on slanted bars and pill name tags. <span class="tag">obs</span></li>
+          <li>Rank-ups burst a tilted card out of light rays over a band of horizontal scanline stripes. <span class="tag">obs</span></li>
+          <li>Fans read it as the original Persona 4's look rebuilt with 3D transitions; the battle screen keeps the original's TV frame and adds a dial for commands. <span class="tag">3p</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Motion</h3>
+        <ul>
+          <li>Screens change with 3D camera moves: the view travels through walls of screens, and panels flip across a grid. <span class="tag">obs</span></li>
+          <li>Menu designs switch "seamlessly", and the Status screen moves from 3D to 2D. <span class="tag">3p</span></li>
+          <li>2D assets were rebuilt in 3D so they pop out of the screen. <span class="tag">dev</span></li>
+          <li>Reactions are split: some call it the cleanest Persona yet, while one viewer found the menu motion busy enough to feel a little queasy. <span class="tag">3p</span></li>
+          <li>Timing and easing aren't documented.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="demos">
+      <figure class="demo">
+        <div class="stage" data-demo="ring">
+          <svg class="ring" viewBox="0 0 400 300" role="img" aria-label="A disc of rings framing a tilted project panel">
+            <defs><path id="ring-arc" d="M 134 170 A 128 128 0 0 1 390 170"/></defs>
+            <g class="pill-g">
+              <rect class="pill" x="24" y="56" width="112" height="30" rx="15" transform="rotate(-6 80 71)"/>
+              <text class="pill-text" x="80" y="75.5" transform="rotate(-6 80 71)">1 of 2</text>
+            </g>
+            <g class="ring-g r1"><circle class="ring-dash" cx="262" cy="170" r="146"/></g>
+            <g class="ring-g r2"><circle class="ring-line" cx="262" cy="170" r="116"/></g>
+            <g class="ring-g r3"><circle class="ring-fill" cx="262" cy="170" r="104"/></g>
+            <text class="ring-head"><textPath href="#ring-arc" startOffset="50%" text-anchor="middle">PROJECTS</textPath></text>
+            <g class="ring-panel">
+              <g transform="rotate(-7 262 176)">
+                <rect class="panel-bg" x="178" y="128" width="168" height="96" rx="14"/>
+                <text class="panel-title" x="194" y="157">Doctor's Brew</text>
+                <g transform="translate(194 167) skewX(-14)"><rect class="row-bar" width="138" height="17"/></g>
+                <text class="row-k" x="202" y="179">Type</text><text class="row-v" x="244" y="179">Packaging</text>
+                <g transform="translate(194 190) skewX(-14)"><rect class="row-bar" width="138" height="17"/></g>
+                <text class="row-k" x="202" y="202">Pieces</text><text class="row-v" x="244" y="202">Box + bottle</text>
+              </g>
+            </g>
+          </svg>
+          <p class="sr-only" aria-live="polite" data-ring-readout>Doctor's Brew</p>
+        </div>
+        <figcaption>
+          <h4>Status ring</h4>
+          <p>Revival frames its key screens in a big disc of rings, with the heading curved along the top and a tilted, rounded panel inside. Here the rings spin in at different speeds and the panel snaps in. Switching projects turns the rings a notch.</p>
+          <p class="spec">rings in 420ms, 60ms apart · heading slides along its curve in 400ms · panel 300ms with overshoot · timing is mine</p>
+          <p class="borrow">A strong frame for one project's key facts, and a circle is a welcome break from all the angles.</p>
+          <div class="controls"><button class="btn" data-play="ring">Replay</button><button class="btn" data-ring="-1" aria-label="Previous project">◀</button><button class="btn" data-ring="1" aria-label="Next project">▶</button></div>
+        </figcaption>
+      </figure>
+
+      <figure class="demo">
+        <div class="stage wall-stage" data-demo="wall">
+          <div class="wall" aria-hidden="true">
+            <div class="screen"><div class="screen-face"><div class="screen-img"><span>Home</span></div></div></div>
+            <div class="screen"><div class="screen-face"><div class="screen-img"><span>Home</span></div></div></div>
+            <div class="screen"><div class="screen-face"><div class="screen-img"><span>Home</span></div></div></div>
+            <div class="screen"><div class="screen-face"><div class="screen-img"><span>Home</span></div></div></div>
+            <div class="screen"><div class="screen-face"><div class="screen-img"><span>Home</span></div></div></div>
+            <div class="screen"><div class="screen-face"><div class="screen-img"><span>Home</span></div></div></div>
+          </div>
+          <p class="sr-only" aria-live="polite" data-wall-readout>Home</p>
+        </div>
+        <figcaption>
+          <h4>Screen wall</h4>
+          <p>Rounded screens stand in a wall in perspective, with one word spanning the bezels. To change pages, the screens flip one after another along the diagonal and the camera pushes in.</p>
+          <p class="spec">each screen flips 150ms out + 220ms in, 60ms apart · push-in 700ms · timing is mine</p>
+          <p class="borrow">Could stage your project thumbnails, but under your mix the blot already owns page changes, so use this sparingly or not at all.</p>
+          <div class="controls"><button class="btn" data-play="wall">Next page</button></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="mix-h" id="mix">
+    <div class="sec-head">
+      <h2 id="mix-h">Your mix</h2>
+      <p class="sec-meta">Persona 3 Reload geometry with about 30% Persona 5 angle · Persona 5 punch on selection · Persona 3 Reload blot for page changes · held frames throughout</p>
+    </div>
+    <div class="mix-grid">
+      <div class="verdict col">
+        <p><strong>It works, and I was too strict before.</strong> Mixing breaks when one job gets two tempos, like some page changes shattering and others blotting. Your picks give each job a single source:</p>
+        <ul>
+          <li><strong>Structure:</strong> Persona 3 Reload's cascading bars and turning cursor, with the angles pushed partway toward Persona 5.</li>
+          <li><strong>Selection feedback:</strong> Persona 5's snap.</li>
+          <li><strong>Page changes:</strong> Persona 3 Reload's blot.</li>
+          <li><strong>Rhythm:</strong> held frames everywhere. This is the glue. Persona 3 Reload's own menu opening already uses held mask frames, so the blot and the snap end up feeling made by the same hand.</li>
+        </ul>
+        <p><strong>Three adjustments I'd make:</strong></p>
+        <ul>
+          <li>Make the cursor snap instead of glide. A gliding cursor next to snapping plates puts two tempos in one component.</li>
+          <li>Drop Persona 3 Reload's constant sway and bubbles. That drift is the calm half of its tempo and would fight the punch. One breathing plate, in held frames, is enough idle motion.</li>
+          <li>Pin "30%" down as numbers: bar angles of −3° to −8° (Persona 3 Reload sits around −2° to −6°, Persona 5 goes to −12°), a jagged Persona 5 plate only on the selected bar, and text kept close to level.</li>
+        </ul>
+        <p>The shatter cut drops out under this mix, since the blot owns page changes.</p>
+      </div>
+
+      <figure class="demo">
+        <div class="stage" data-demo="mix">
+          <div class="mix-layer mix-menu">
+            <div class="mix-body">
+              <ul class="mix-list" aria-label="Demo menu">
+                <li><button class="mix-bar" style="--x:0%;--r:-4deg"><svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 0,100"/></svg>Home</button></li>
+                <li><button class="mix-bar" style="--x:8%;--r:-7deg"><svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 0,100"/></svg>Doctor's Brew</button></li>
+                <li><button class="mix-bar" style="--x:16%;--r:-3deg"><svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 0,100"/></svg>Buff Life</button></li>
+                <li><button class="mix-bar" style="--x:24%;--r:-8deg"><svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 0,100"/></svg>Resume</button></li>
+              </ul>
+              <div class="mix-cursor" aria-hidden="true"><span class="p3-arrow"></span></div>
+            </div>
+          </div>
+          <div class="mix-ink" aria-hidden="true"><i></i></div>
+          <div class="mix-layer mix-page" aria-hidden="true"><span class="mix-page-title">Home</span><button class="btn mix-back" tabindex="-1">Back to menu</button></div>
+        </div>
+        <figcaption>
+          <h4>Your mix, built</h4>
+          <p>Persona 3 Reload's bars with steeper angles and a single triangle cursor. Selecting snaps a jagged plate in, the triangle snaps to it in held steps and pops, and the plate then breathes in held frames. Open a page to see the blot, then come back the same way.</p>
+          <p class="spec">angles −3° to −8° · triangle snaps in 120ms, 3 held steps with overshoot, then pops · plate 120ms snap · page change: blot 500ms in 10 held frames · idle: plate breathes in 4 held frames</p>
+          <div class="controls"><button class="btn" data-play="mix">Replay</button><span class="hint">hover or ↑ ↓ to select · click or Enter to open</span></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="cmp-h">
+    <div class="sec-head"><h2 id="cmp-h">Side by side</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">Persona 5</th><th scope="col">Persona 3 Reload</th><th scope="col">Persona 4 Revival (tentative)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tempo</th><td>Aggressive and punchy, with snap-shifts</td><td>Calm ebb and flow</td><td>Smooth 3D camera moves with punchy pop-ins</td></tr>
+          <tr><th scope="row">Shapes</th><td>Irregular quadrilaterals, shards, halftone, cut-out letters</td><td>Cascading trapezoids, diamonds, ring text, glass shards</td><td>Discs of concentric rings, rounded TV screens, tilted bands, tarot cards, rays</td></tr>
+          <tr><th scope="row">Angles</th><td>Every word at its own angle; layout re-angles as you go deeper</td><td>Every word at its own angle; bars cascade right</td><td>Rotated nameplates and pill tags, slanted data bars</td></tr>
+          <tr><th scope="row">Selection</th><td>Item grows, a plate stamps in, the hero changes pose</td><td>A two-triangle cursor turns and stretches to the item</td><td>A thick two-color outline on tilted nameplates</td></tr>
+          <tr><th scope="row">Transitions</th><td>Shatter, smash cut, pulse at the edges</td><td>Round blots, two staggered layers, held frames</td><td>Travel through walls of screens, panels flipping, 3D-to-2D swaps</td></tr>
+          <tr><th scope="row">At rest</th><td>Lazy pulsing</td><td>Constant drift, bubbles, swaying character</td><td>Not documented</td></tr>
+          <tr><th scope="row">Character</th><td>Strikes and holds a pose per item</td><td>Keeps moving, sinking</td><td>Pop-up face shot, as in Persona 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="borrow-h">
+    <div class="sec-head"><h2 id="borrow-h">What your portfolio could borrow</h2></div>
+    <ul class="borrow-list">
+      <li><strong>Compose each page on its own</strong>Give home, the two project pages and the resume each their own angle and layout, instead of one tilted card used everywhere. That's the core of all three games.</li>
+      <li><strong>Rank with line, angle and light first</strong>Persona 5 did it without secondary colors, which fits your plan to choose colors and fonts later.</li>
+      <li><strong>Give each job one tempo</strong>Mixing games works when structure, selection feedback, page changes and rhythm each take from one source. It breaks when one job gets two, like some page changes shattering and others blotting. Your mix above follows this.</li>
+      <li><strong>Make the nav the signature moment</strong>Four links are the right size for an angled word column or cascading bars with a turning cursor. Everything else can stay quieter.</li>
+      <li><strong>Use View Transitions for page changes</strong>Your site is plain multi-page HTML, so one CSS rule, <code>@view-transition { navigation: auto; }</code>, plus clip-path keyframes on <code>::view-transition-new(root)</code> gives shutter or blot wipes with no JavaScript. Browsers without support just navigate normally. Keep it under about 400ms so it never blocks.</li>
+      <li><strong>Keep text upright and responses instant</strong>Skew the plates, not the paragraphs. Answer hovers and taps within about 100ms and let the decoration follow.</li>
+      <li><strong>Draw shards and plates as SVG</strong>Four- to six-point clip-paths are fine. Many-point clip-path polygons look cheap, and Impeccable's detector flags them.</li>
+      <li><strong>Plan the phone layout up front</strong>Angles and offsets should shrink on small screens, and a dial needs a plain-list version.</li>
+      <li><strong>Revisit motion comfort if you go big</strong>You chose no reduced-motion setting. Full-screen shatters and flashes can make some visitors feel sick, so that choice deserves another look if the Persona 5 direction wins.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="src-h">
+    <div class="sec-head"><h2 id="src-h">Sources</h2></div>
+    <div class="sources">
+      <div>
+        <h3 class="sub">Developer and official</h3>
+        <ul>
+          <li><a href="https://www.theverge.com/2024/10/7/24262357/persona-metaphor-menu-design">The Verge, 2024: Hashino on menu design</a></li>
+          <li><a href="https://personacentral.com/persona-5-panel-concept-development-ui/">CEDEC+KYUSHU 2017: Sutoh on Persona 5's UI</a></li>
+          <li><a href="https://personacentral.com/persona-5-interview-ui-design-sound-music/">Famitsu 2016: Sutoh and Tsuchiya</a></li>
+          <li><a href="https://personacentral.com/p3r-interview-menu-ui/">Famitsu: Kumagai on Persona 3 Reload's menus</a></li>
+          <li><a href="https://personacentral.com/p3r-art-design-direction-interview/">Persona 3 Reload art direction interview</a></li>
+          <li><a href="https://www.rpgsite.net/interview/21302-the-original-work-brilliant-you-cant-really-change-core-identity-it-without-ruining-that-atlus-on-balancing-act-reimagining-persona-4-for-revival">RPG Site, 2026: Atlus on reimagining Persona 4</a></li>
+          <li><a href="https://asia.sega.com/p4r/en/">Persona 4 Revival official site</a></li>
+          <li><a href="https://news.xbox.com/en-us/2026/06/09/persona-4-revival-release-date-xbox-games-showcase-2026/">Xbox Wire, June 2026: release date</a></li>
+          <li><a href="https://p-ch.jp/news/25119/">Atlus Persona Channel: trial event report</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub">Analysis and recreations</h3>
+        <ul>
+          <li><a href="https://ousiadroid.medium.com/what-you-can-learn-from-persona-5s-ui-design-4a4a646245b1">What you can learn from Persona 5's UI design</a></li>
+          <li><a href="https://sourcegaming.info/2016/11/24/the-aims-of-ui-sakurais-famitsu-column-vol-515/">Sakurai's Famitsu column on UI</a></li>
+          <li><a href="https://mechanicsofmagic.com/2022/04/23/visual-design-of-games-persona-5/">Mechanics of Magic: visual design of Persona 5</a></li>
+          <li><a href="https://itch.io/blog/533534/making-ui-come-to-life-study-of-persona-5">Making UI come to life: a study of Persona 5</a></li>
+          <li><a href="https://www.siliconera.com/what-makes-the-ui-and-menus-in-persona-games-so-good/">Siliconera: what makes Persona menus so good</a></li>
+          <li><a href="https://ultipuk.xyz/blog/recreation-of-persona-3-reload-ui/">Recreating Persona 3 Reload's UI</a></li>
+          <li><a href="https://www.gamesradar.com/persona-3-reloads-ui-goes-hard-and-one-indie-dev-reckons-theyve-figured-out-why/">GamesRadar: why Persona 3 Reload's UI works</a></li>
+          <li><a href="https://www.gamesradar.com/games/persona/atlus-youve-done-it-again-new-look-at-persona-4-revivals-stylish-menu-ui-confirms-a-complete-transformation-for-the-og-jrpg/">GamesRadar: Persona 4 Revival's menu UI</a></li>
+          <li><a href="https://www.tiktok.com/@gamespotdotcom/video/7678327196120861965">GameSpot: Persona 4 Revival menu walkthrough (video)</a></li>
+          <li><a href="https://x.com/osu_MeovvCAT/status/2063675886541389919">MeovvCAT on X: Revival's Status screen</a> · <a href="https://x.com/osu_MeovvCAT/status/2063679996510482835">battle UI and TV frame</a></li>
+          <li><a href="https://www.reddit.com/r/PERSoNA/comments/1u90vlw/p4r_ui_designs_are_based_off_of_the_original/">r/PERSoNA: Revival's UI is based on the original</a> (couldn't be opened for this study)</li>
+          <li><a href="https://codepen.io/dd0125/pen/ExjXxEE">CodePen: breathing clip-path plate</a> · <a href="https://codepen.io/dangodev/pen/qXdxOO">random-corner plate</a> · <a href="https://codepen.io/kevinquach/pen/JNGmKG">hover-tilt menu</a></li>
+          <li><a href="https://github.com/Glanceman/Portfolio/pull/19">A Persona-style portfolio PR (skew variables, shutter transition)</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>Demos are original black-and-white studies of each pattern, built for this page; no game art is used. Timing values marked as estimates come from recreations or by-eye readings, not from Atlus.</footer>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pages = ['Home', "Doctor's Brew", 'Buff Life', 'Resume'];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const NS = 'http://www.w3.org/2000/svg';
+  const pts = (list) => list.map((p) => p.map((n) => n.toFixed(1)).join(',')).join(' ');
+  const onFirstView = (el, fn) => {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); fn(); }
+    }, { threshold: 0.55 });
+    io.observe(el);
+  };
+  const wireList = (items, select) => {
+    items.forEach((btn, i) => {
+      btn.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
+        ev.preventDefault();
+        items[(i + (ev.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+      });
+      btn.addEventListener('focus', () => select(i));
+      btn.addEventListener('pointerenter', () => select(i));
+      btn.addEventListener('click', () => select(i));
+    });
+  };
+  const playButton = (name, fn) => document.querySelector(`[data-play="${name}"]`)?.addEventListener('click', fn);
+
+  /* A: Persona 5 angled word column */
+  {
+    const stage = document.querySelector('[data-demo="p5menu"]');
+    const items = [...stage.querySelectorAll('.p5-item')];
+    const line = stage.querySelector('.p5-guide line');
+    items.forEach((btn) => {
+      btn.querySelector('polygon').setAttribute('points', pts([
+        [rand(0, 7), rand(0, 20)], [rand(93, 100), rand(0, 9)], [rand(95, 100), rand(84, 100)], [rand(0, 5), rand(80, 100)]
+      ]));
+    });
+    let current = -1;
+    const select = (i) => {
+      if (i === current) return;
+      items.forEach((b, j) => b.classList.toggle('is-on', j === i));
+      current = i;
+    };
+    wireList(items, select);
+    select(0);
+    const play = () => {
+      items.forEach((b) => b.classList.remove('is-on'));
+      current = -1;
+      line.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: 220, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'backwards' });
+      items.forEach((b, i) => {
+        b.parentElement.animate([
+          { translate: '-70px 0', opacity: 0 },
+          { translate: '7px 0', opacity: 1, offset: 0.7 },
+          { translate: '0 0', opacity: 1 }
+        ], { duration: 260, delay: 160 + i * 40, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' });
+      });
+      setTimeout(() => select(0), 160 + items.length * 40 + 240);
+    };
+    playButton('p5menu', play);
+    onFirstView(stage, play);
+  }
+
+  /* B: shatter cut */
+  {
+    const stage = document.querySelector('[data-demo="shatter"]');
+    const svg = stage.querySelector('svg');
+    const shardsG = svg.querySelector('.shards');
+    const cracksG = svg.querySelector('.cracks');
+    const nextG = svg.querySelector('.next');
+    const oldBg = svg.querySelector('#shatter-old-bg');
+    const oldText = svg.querySelector('#shatter-old-text');
+    const nextBg = svg.querySelector('#shatter-next-bg');
+    const nextText = svg.querySelector('#shatter-next-text');
+    let idx = 0;
+    let inverted = false;
+    const paint = (bg, text, inv) => {
+      bg.style.fill = inv ? 'var(--plate)' : 'var(--stage)';
+      text.style.fill = inv ? 'var(--plate-ink)' : 'var(--stage-ink)';
+    };
+    paint(nextBg, nextText, inverted);
+    const build = (crackColor) => {
+      shardsG.replaceChildren();
+      cracksG.replaceChildren();
+      const cx = rand(150, 250), cy = rand(110, 190);
+      const rays = 10;
+      const angles = Array.from({ length: rays }, (_, i) => (i / rays) * Math.PI * 2 + rand(-0.22, 0.22));
+      const rings = [0, 46, 120, 440];
+      const radius = angles.map(() => rings.map((r) => r * rand(0.8, 1.25)));
+      const at = (a, r) => [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+      const shards = [];
+      for (let i = 0; i < rays; i++) {
+        const j = (i + 1) % rays;
+        for (let k = 0; k < rings.length - 1; k++) {
+          const list = k === 0
+            ? [[cx, cy], at(angles[i], radius[i][1]), at(angles[j], radius[j][1])]
+            : [at(angles[i], radius[i][k]), at(angles[i], radius[i][k + 1]), at(angles[j], radius[j][k + 1]), at(angles[j], radius[j][k])];
+          const poly = document.createElementNS(NS, 'polygon');
+          poly.setAttribute('points', pts(list));
+          poly.setAttribute('fill', 'url(#shatter-old)');
+          shardsG.append(poly);
+          const mx = list.reduce((s, p) => s + p[0], 0) / list.length;
+          const my = list.reduce((s, p) => s + p[1], 0) / list.length;
+          shards.push({ poly, dx: mx - cx, dy: my - cy });
+        }
+        const ray = document.createElementNS(NS, 'polyline');
+        ray.setAttribute('points', pts([[cx, cy], at(angles[i], radius[i][1]), at(angles[i], radius[i][2]), at(angles[i], radius[i][3])]));
+        ray.style.stroke = crackColor;
+        cracksG.append(ray);
+      }
+      for (let k = 1; k <= 2; k++) {
+        const ring = document.createElementNS(NS, 'polyline');
+        ring.setAttribute('points', pts([...angles, angles[0]].map((a, n) => at(a, radius[n % rays][k]))));
+        ring.style.stroke = crackColor;
+        cracksG.append(ring);
+      }
+      return shards;
+    };
+    const play = () => {
+      const from = pages[idx];
+      idx = (idx + 1) % pages.length;
+      oldText.textContent = from;
+      paint(oldBg, oldText, inverted);
+      inverted = !inverted;
+      nextText.textContent = pages[idx];
+      paint(nextBg, nextText, inverted);
+      const shards = build(inverted ? 'var(--plate)' : 'var(--stage)');
+      if (reduce) { shardsG.replaceChildren(); cracksG.replaceChildren(); return; }
+      cracksG.animate([{ opacity: 1 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
+      shards.forEach((s) => {
+        const d = Math.hypot(s.dx, s.dy) || 1;
+        const push = rand(60, 170);
+        s.poly.animate([
+          { transform: 'translate(0px, 0px) rotate(0deg)', opacity: 1 },
+          { transform: `translate(${(s.dx / d * push).toFixed(1)}px, ${(s.dy / d * push + rand(15, 70)).toFixed(1)}px) rotate(${rand(-55, 55).toFixed(0)}deg)`, opacity: 0 }
+        ], { duration: rand(380, 460), delay: 90, easing: 'cubic-bezier(.55,0,.8,.2)', fill: 'both' });
+      });
+      nextG.animate([{ transform: 'scale(1.07)' }, { transform: 'scale(1)' }], { duration: 300, delay: 90, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+      setTimeout(() => { shardsG.replaceChildren(); cracksG.replaceChildren(); }, 640);
+    };
+    playButton('shatter', play);
+    onFirstView(stage, play);
+  }
+
+  /* C: jitter vs held frames */
+  {
+    const stage = document.querySelector('[data-demo="breath"]');
+    const jitter = stage.querySelector('.breath.jitter');
+    const btn = document.querySelector('[data-play="breath"]');
+    let timer = null;
+    const shake = () => {
+      jitter.style.clipPath = `polygon(${rand(0, 6)}% ${rand(0, 8)}%, ${rand(94, 100)}% ${rand(0, 6)}%, ${rand(92, 100)}% ${rand(92, 100)}%, ${rand(0, 7)}% ${rand(93, 100)}%)`;
+    };
+    const start = () => { if (!timer) timer = setInterval(shake, 120); stage.classList.remove('is-paused'); btn.textContent = 'Pause'; btn.setAttribute('aria-pressed', 'false'); };
+    const stop = () => { clearInterval(timer); timer = null; stage.classList.add('is-paused'); btn.textContent = 'Play'; btn.setAttribute('aria-pressed', 'true'); };
+    btn.addEventListener('click', () => (timer ? stop() : start()));
+    if (reduce) stop(); else start();
+  }
+
+  /* D: Persona 3 Reload cascading bars + turning cursor */
+  {
+    const stage = document.querySelector('[data-demo="p3menu"]');
+    const sway = stage.querySelector('.p3-sway');
+    const items = [...stage.querySelectorAll('.p3-bar')];
+    const cursor = stage.querySelector('.p3-cursor');
+    const arrow = cursor.querySelector('.p3-arrow');
+    const lineEl = cursor.querySelector('.p3-line');
+    const angle = (el) => parseFloat(getComputedStyle(el).getPropertyValue('--r')) || 0;
+    let current = -1;
+    let state = null;
+    const target = (i) => {
+      const b = items[i];
+      return { x: b.offsetLeft, y: b.offsetTop + b.offsetHeight, r: angle(b), w: b.offsetWidth / 100 };
+    };
+    const apply = (t, from) => {
+      const opts = { duration: from ? 200 : 0, easing: 'cubic-bezier(0,.55,.45,1)', fill: 'forwards' };
+      cursor.animate([
+        ...(from ? [{ translate: `${from.x}px ${from.y}px`, rotate: `${from.r}deg` }] : []),
+        { translate: `${t.x}px ${t.y}px`, rotate: `${t.r}deg` }
+      ], opts);
+      lineEl.animate([
+        ...(from ? [{ scale: `${from.w} 1` }] : []),
+        { scale: `${t.w} 1` }
+      ], opts);
+      state = t;
+    };
+    const select = (i) => {
+      if (i === current) return;
+      items.forEach((b, j) => b.classList.toggle('is-on', j === i));
+      current = i;
+      apply(target(i), reduce ? null : state);
+    };
+    wireList(items, select);
+    requestAnimationFrame(() => select(0));
+    addEventListener('resize', () => { if (current >= 0) apply(target(current), null); });
+    if (!reduce) {
+      sway.classList.add('swaying');
+      setInterval(() => {
+        arrow.animate([{ rotate: '0deg' }, { rotate: '-16deg', offset: 0.35 }, { rotate: '0deg' }], { duration: 240, easing: 'ease-out' });
+      }, 2600);
+    }
+    const play = () => {
+      items.forEach((b, i) => {
+        b.parentElement.animate([{ opacity: 0, translate: '0 -16px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 380, delay: i * 70, easing: 'cubic-bezier(0,.55,.45,1)', fill: 'backwards' });
+      });
+      cursor.parentElement && arrow.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: items.length * 70 + 120, fill: 'backwards' });
+      lineEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: items.length * 70 + 120, fill: 'backwards' });
+    };
+    playButton('p3menu', play);
+    onFirstView(stage, play);
+  }
+
+  /* E: blot transition */
+  {
+    const stage = document.querySelector('[data-demo="blot"]');
+    const baseText = stage.querySelector('.blot-base span');
+    const ink = stage.querySelector('.blot-ink');
+    const dot = ink.querySelector('i');
+    const next = stage.querySelector('.blot-next');
+    const nextText = next.querySelector('span');
+    const toggle = document.querySelector('[data-toggle="blot"]');
+    let held = true;
+    let idx = 0;
+    let busy = false;
+    toggle.addEventListener('click', () => {
+      held = !held;
+      toggle.setAttribute('aria-pressed', String(held));
+      toggle.textContent = held ? 'Held frames' : 'Smooth';
+    });
+    const play = () => {
+      if (busy) return;
+      idx = (idx + 1) % pages.length;
+      nextText.textContent = pages[idx];
+      if (reduce) { baseText.textContent = pages[idx]; return; }
+      busy = true;
+      const x = rand(25, 75), y = rand(30, 70);
+      dot.style.left = `${x}%`;
+      dot.style.top = `${y}%`;
+      ink.style.visibility = 'visible';
+      next.style.visibility = 'visible';
+      const easing = held ? 'steps(10, end)' : 'cubic-bezier(.3,.1,.2,1)';
+      const a1 = dot.animate([{ scale: 0 }, { scale: 1 }], { duration: 500, easing, fill: 'both' });
+      const a2 = next.animate([{ clipPath: `circle(0% at ${x}% ${y}%)` }, { clipPath: `circle(150% at ${x}% ${y}%)` }], { duration: 500, delay: 90, easing, fill: 'both' });
+      a2.onfinish = () => {
+        baseText.textContent = pages[idx];
+        ink.style.visibility = 'hidden';
+        next.style.visibility = 'hidden';
+        a1.cancel();
+        a2.cancel();
+        busy = false;
+      };
+    };
+    playButton('blot', play);
+    onFirstView(stage, play);
+  }
+
+  /* G: Persona 4 Revival status ring */
+  {
+    const stage = document.querySelector('[data-demo="ring"]');
+    const svg = stage.querySelector('svg');
+    const rings = [...svg.querySelectorAll('.ring-g')];
+    const textPath = svg.querySelector('textPath');
+    const panel = svg.querySelector('.ring-panel');
+    const title = svg.querySelector('.panel-title');
+    const keys = [...svg.querySelectorAll('.row-k')];
+    const vals = [...svg.querySelectorAll('.row-v')];
+    const pill = svg.querySelector('.pill-text');
+    const readout = stage.querySelector('[data-ring-readout]');
+    const projects = [
+      { name: "Doctor's Brew", rows: [['Type', 'Packaging'], ['Pieces', 'Box + bottle']] },
+      { name: 'Buff Life', rows: [['Type', 'App concept'], ['Built in', 'Figma']] }
+    ];
+    const spin = [0, 0, 0];
+    let p = 0;
+    const fill = () => {
+      const pr = projects[p];
+      title.textContent = pr.name;
+      pr.rows.forEach(([k, v], i) => { keys[i].textContent = k; vals[i].textContent = v; });
+      pill.textContent = `${p + 1} of ${projects.length}`;
+      readout.textContent = pr.name;
+    };
+    const slideHeading = () => {
+      const t0 = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / 400);
+        textPath.setAttribute('startOffset', `${((1 - Math.pow(1 - t, 3)) * 50).toFixed(2)}%`);
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const play = () => {
+      if (reduce) return;
+      rings.forEach((g, i) => {
+        g.animate([
+          { transform: `rotate(${spin[i] - 60 + i * 20}deg) scale(.72)`, opacity: 0 },
+          { transform: `rotate(${spin[i]}deg) scale(1)`, opacity: 1 }
+        ], { duration: 420, delay: i * 60, easing: 'cubic-bezier(.2,1.25,.4,1)', fill: 'backwards' });
+      });
+      textPath.setAttribute('startOffset', '0%');
+      setTimeout(slideHeading, 150);
+      panel.animate([{ transform: 'translate(34px, -12px) rotate(5deg)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+        { duration: 300, delay: 260, easing: 'cubic-bezier(.2,1.6,.4,1)', fill: 'backwards' });
+    };
+    const turn = (dir) => {
+      p = (p + dir + projects.length) % projects.length;
+      const from = spin.slice();
+      [40, -26, 16].forEach((d, i) => { spin[i] += d * dir; });
+      if (reduce) {
+        rings.forEach((g, i) => { g.style.transform = `rotate(${spin[i]}deg)`; });
+        fill();
+        return;
+      }
+      rings.forEach((g, i) => {
+        g.getAnimations().forEach((a) => a.cancel());
+        g.animate([{ transform: `rotate(${from[i]}deg)` }, { transform: `rotate(${spin[i]}deg)` }],
+          { duration: 380, easing: 'cubic-bezier(.2,1.2,.4,1)', fill: 'forwards' });
+      });
+      const out = panel.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${-36 * dir}px, 0px)`, opacity: 0 }],
+        { duration: 120, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+      out.onfinish = () => {
+        fill();
+        panel.animate([{ transform: `translate(${36 * dir}px, 0px)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
+          { duration: 220, easing: 'cubic-bezier(.2,1.6,.4,1)' });
+        out.cancel();
+      };
+    };
+    fill();
+    document.querySelectorAll('[data-ring]').forEach((b) => b.addEventListener('click', () => turn(Number(b.dataset.ring))));
+    playButton('ring', play);
+    onFirstView(stage, play);
+  }
+
+  /* H: Persona 4 Revival screen wall */
+  {
+    const stage = document.querySelector('[data-demo="wall"]');
+    const wall = stage.querySelector('.wall');
+    const faces = [...wall.querySelectorAll('.screen-face')];
+    const readout = stage.querySelector('[data-wall-readout]');
+    let wi = 0;
+    const layout = () => {
+      const W = wall.offsetWidth, H = wall.offsetHeight;
+      faces.forEach((face) => {
+        const scr = face.parentElement;
+        const img = face.firstElementChild;
+        img.style.left = `${-(scr.offsetLeft + face.offsetLeft)}px`;
+        img.style.top = `${-(scr.offsetTop + face.offsetTop)}px`;
+        img.style.width = `${W}px`;
+        img.style.height = `${H}px`;
+        img.style.fontSize = `${Math.min(H * 0.6, (W * 0.94) / (pages[wi].length * 0.6)).toFixed(1)}px`;
+      });
+    };
+    layout();
+    addEventListener('resize', layout);
+    if (document.fonts) document.fonts.ready.then(layout);
+    const order = faces.map((f, i) => ({ f, d: (i % 3) + Math.floor(i / 3) }));
+    const next = () => {
+      wi = (wi + 1) % pages.length;
+      readout.textContent = pages[wi];
+      if (reduce) { faces.forEach((f) => { f.querySelector('span').textContent = pages[wi]; }); layout(); return; }
+      order.forEach(({ f, d }) => {
+        f.getAnimations().forEach((a) => a.cancel());
+        const out = f.animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(90deg)' }],
+          { duration: 150, delay: d * 60, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+        out.onfinish = () => {
+          f.querySelector('span').textContent = pages[wi];
+          layout();
+          f.animate([{ transform: 'rotateX(-90deg)' }, { transform: 'rotateX(0deg)' }],
+            { duration: 220, easing: 'cubic-bezier(.2,1.4,.4,1)', fill: 'forwards' });
+        };
+      });
+      wall.animate([
+        { transform: 'rotateY(-20deg) rotateX(6deg) scale(1)' },
+        { transform: 'rotateY(-13deg) rotateX(4deg) scale(1.06)', offset: 0.5 },
+        { transform: 'rotateY(-20deg) rotateX(6deg) scale(1)' }
+      ], { duration: 700, easing: 'cubic-bezier(.45,0,.2,1)' });
+    };
+    playButton('wall', next);
+  }
+
+  /* K: your mix */
+  {
+    const stage = document.querySelector('[data-demo="mix"]');
+    const menu = stage.querySelector('.mix-menu');
+    const page = stage.querySelector('.mix-page');
+    const pageTitle = page.querySelector('.mix-page-title');
+    const back = page.querySelector('.mix-back');
+    const ink = stage.querySelector('.mix-ink');
+    const dot = ink.querySelector('i');
+    const items = [...stage.querySelectorAll('.mix-bar')];
+    const cursor = stage.querySelector('.mix-cursor');
+    const arrow = cursor.querySelector('.p3-arrow');
+    items.forEach((btn) => {
+      btn.querySelector('polygon').setAttribute('points', pts([
+        [rand(0, 6), rand(0, 22)], [rand(94, 100), rand(0, 12)], [rand(95, 100), rand(82, 100)], [rand(0, 5), rand(78, 100)]
+      ]));
+    });
+    const angle = (el) => parseFloat(getComputedStyle(el).getPropertyValue('--r')) || 0;
+    let current = -1, state = null, opened = 0, busy = false, onPage = false;
+    const target = (i) => {
+      const b = items[i];
+      return { x: b.offsetLeft, y: b.offsetTop + b.offsetHeight, r: angle(b), w: b.offsetWidth / 100 };
+    };
+    const moveCursor = (t, from) => {
+      cursor.getAnimations().forEach((a) => a.cancel());
+      if (!from || reduce) {
+        cursor.animate([{ translate: `${t.x}px ${t.y}px`, rotate: `${t.r}deg` }], { duration: 0, fill: 'forwards' });
+      } else {
+        const ox = t.x + (t.x - from.x) * 0.18, oy = t.y + (t.y - from.y) * 0.18, orr = t.r + (t.r - from.r) * 0.4;
+        cursor.animate([
+          { translate: `${from.x}px ${from.y}px`, rotate: `${from.r}deg` },
+          { translate: `${ox}px ${oy}px`, rotate: `${orr}deg`, offset: 0.6 },
+          { translate: `${t.x}px ${t.y}px`, rotate: `${t.r}deg` }
+        ], { duration: 120, easing: 'steps(3, end)', fill: 'forwards' });
+        arrow.animate([{ scale: 1.4 }, { scale: 1 }], { duration: 160, delay: 120, easing: 'steps(3, end)' });
+      }
+      state = t;
+    };
+    const select = (i) => {
+      if (i === current) return;
+      items.forEach((b, j) => b.classList.toggle('is-on', j === i));
+      current = i;
+      moveCursor(target(i), state);
+    };
+    const pointIn = (el) => {
+      const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+      return [((r.left + r.width / 2 - s.left) / s.width) * 100, ((r.top + r.height / 2 - s.top) / s.height) * 100];
+    };
+    const reveal = (show, hide, [x, y], done) => {
+      if (reduce) { show.style.visibility = 'visible'; hide.style.visibility = 'hidden'; done(); return; }
+      busy = true;
+      dot.style.left = `${x}%`;
+      dot.style.top = `${y}%`;
+      hide.style.zIndex = 1;
+      ink.style.zIndex = 2;
+      show.style.zIndex = 3;
+      ink.style.visibility = 'visible';
+      show.style.visibility = 'visible';
+      const opts = (delay) => ({ duration: 500, delay, easing: 'steps(10, end)', fill: 'both' });
+      const a1 = dot.animate([{ scale: 0 }, { scale: 1 }], opts(0));
+      const a2 = show.animate([{ clipPath: `circle(0% at ${x}% ${y}%)` }, { clipPath: `circle(150% at ${x}% ${y}%)` }], opts(90));
+      a2.onfinish = () => {
+        hide.style.visibility = 'hidden';
+        ink.style.visibility = 'hidden';
+        show.style.zIndex = 1;
+        a1.cancel();
+        a2.cancel();
+        busy = false;
+        done();
+      };
+    };
+    const open = (i) => {
+      if (busy || onPage) return;
+      opened = i;
+      onPage = true;
+      pageTitle.textContent = items[i].textContent.trim();
+      menu.setAttribute('aria-hidden', 'true');
+      page.setAttribute('aria-hidden', 'false');
+      items.forEach((b) => { b.tabIndex = -1; });
+      back.tabIndex = 0;
+      reveal(page, menu, pointIn(items[i]), () => back.focus());
+    };
+    back.addEventListener('click', () => {
+      if (busy || !onPage) return;
+      onPage = false;
+      menu.setAttribute('aria-hidden', 'false');
+      page.setAttribute('aria-hidden', 'true');
+      items.forEach((b) => { b.tabIndex = 0; });
+      back.tabIndex = -1;
+      reveal(menu, page, pointIn(back), () => items[opened].focus());
+    });
+    items.forEach((btn, i) => {
+      btn.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
+        ev.preventDefault();
+        items[(i + (ev.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+      });
+      btn.addEventListener('focus', () => select(i));
+      btn.addEventListener('pointerenter', () => select(i));
+      btn.addEventListener('click', () => { select(i); open(i); });
+    });
+    requestAnimationFrame(() => select(0));
+    addEventListener('resize', () => { if (current >= 0) moveCursor(target(current), null); });
+    const play = () => {
+      if (reduce || onPage || busy) return;
+      items.forEach((b, i) => {
+        b.parentElement.animate([
+          { opacity: 0, translate: '-28px 0' },
+          { opacity: 1, translate: '5px 0', offset: 0.7 },
+          { opacity: 1, translate: '0 0' }
+        ], { duration: 220, delay: 140 + i * 50, easing: 'steps(4, end)', fill: 'backwards' });
+      });
+      const late = 140 + items.length * 50 + 100;
+      arrow.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: late, fill: 'backwards' });
+    };
+    playButton('mix', play);
+    onFirstView(stage, play);
+  }
+})();
+</script>
+
+</body></html>
