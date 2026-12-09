@@ -11,7 +11,15 @@ _Updated 2026-10-11, late night: the project was exported from its old Dropbox f
   - Its media live in `site/assets/<page>/`. The originals they were made from are in `sources/<page>/`.
   - The previous prototype files (`site-demo.html` and the Color & Type Explorer) are in `archive/prototypes/`. They're retired, so don't edit or sync them.
 - **The real multi-page build hasn't started.** Whether to split the single page into separate pages is still an open decision (see "The user's answers").
-- **Not deployed yet.** `.github/workflows/deploy-pages.yml` can publish `site/` to GitHub Pages. It runs only when started by hand, and Pages must first be set to "GitHub Actions" in the repo settings. The host and domain are still the user's call.
+- **Live since 2026-12-09:** https://doc-david.github.io/portfolio/ (CMZoo: https://doc-david.github.io/portfolio/#cmzoo). The repo is now `doc-david/portfolio` (lowercase), so `/Portfolio/` with a capital P is a 404. Pages uses GitHub Actions as its source; `.github/workflows/deploy-pages.yml` publishes `site/` and runs only when started by hand. A custom domain is still the user's call.
+- **To redeploy** after pushing to `main` (PowerShell, in the repo):
+  ```powershell
+  gh workflow run deploy-pages.yml --ref main
+  Start-Sleep 5
+  $id = gh run list --workflow deploy-pages.yml --limit 1 --json databaseId --jq '.[0].databaseId'
+  gh run watch $id --exit-status
+  ```
+  Run it on `main`: the `github-pages` environment only takes deploys from the default branch. First deploy: run 48425768688, 18s, success.
 - **The user's working style:** fast, visual iteration. They review the page, send screenshots with short notes, and expect each fix to be applied, verified and published. Ask only when a request is genuinely ambiguous.
 
 ### Repo layout
@@ -239,7 +247,7 @@ The hashes are historical (`#project3` is Cava). Changing them breaks nothing in
 - **Previewing:** `preview_start` with "portfolio" serves `site/` on port 8765. Open `http://localhost:8765/?v=N#page`.
   - Change `?v=N` on every reload: a URL that differs only by its hash doesn't reload, so the page stays stale.
   - Without Claude: `powershell -ExecutionPolicy Bypass -File tools/serve.ps1`, then open http://localhost:8765/.
-- **Publishing:** commit and push. To deploy, run the "Deploy site to GitHub Pages" workflow (Actions tab), once Pages is set to "GitHub Actions" in the repo settings. To keep the claude.ai artifact in step, see "Artifacts" above.
+- **Publishing:** commit and push to `main`, then run the "Deploy site to GitHub Pages" workflow (Actions tab, or the redeploy commands under "Where things stand"). Pages is already set to "GitHub Actions". To keep the claude.ai artifact in step, see "Artifacts" above.
 - **Concurrent sessions:** the user sometimes runs several Claude sessions at once; `ListAgents` shows them.
   - Before committing or publishing, check `git status` and `git diff`, so you never sweep another session's half-finished edit into your commit.
   - If two sessions must touch the same file, message the other one with `SendMessage` first. Keep edits targeted; a whole-file rewrite can drop another session's edit made in the same moment.
