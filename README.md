@@ -24,7 +24,7 @@ It's a hand-built static site: HTML, CSS and a little vanilla JavaScript, with n
 | Buff Life | `#bufflife` | `site/assets/buff-life/` | `sources/buff-life/` |
 | Cava Cognition | `#project3` | `site/assets/cava-cognition/` | `sources/cava-cognition/` |
 | Power Creep | `#project4` | `site/assets/power-creep/` | `sources/power-creep/` |
-| Roam Ready | `#project5` | (coming soon) | `sources/roam-ready/` |
+| CMZoo | `#cmzoo` | `site/assets/cmzoo/` | `sources/cmzoo/` |
 | Resume | `#resume` | `site/assets/resume/` | `sources/resume/` |
 
 ## Preview locally

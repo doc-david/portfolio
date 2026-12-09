@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David Doctor Portfolio</title>
+<meta name="claude:search" content="A product designer's portfolio site with project case studies, slide decks and a resume. Visitors pick projects from a slanted blue sidebar menu, page through slides and screens in carousels with a full-screen view, and download the resume. Dark theme with yellow highlights and angled plates behind every picture. Also known as a UX design portfolio or personal website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Martian+Mono:wght@400&display=swap">
@@ -272,6 +273,31 @@ p { margin: 0; text-wrap: pretty; }
   .deck-ticks { order: 3; width: 100%; }
 }
 
+/* Case study (CMZoo): a long read that scrolls. Each section gets more room above its heading than below it, single pictures sit on the angled plates, and every set of screens is a slide deck. Screens and sketches come in different heights, so those decks show each one whole on the dark stage instead of cropping it */
+.case { gap: clamp(2.2rem, 5vw, 3.4rem); }
+.case-sec { display: grid; gap: 1.6rem; min-width: 0; }
+.case-sec > .h2 { margin-bottom: .2rem; }
+.case-cols { display: grid; gap: 1.8rem clamp(1.5rem, 4vw, 3rem); align-items: start; }
+@container (min-width: 52rem) { .case-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 60rem) { .case-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.copy > .h3 { margin-bottom: -.35rem; }
+.copy ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .6rem; }
+.copy li { padding-left: .2rem; }
+.copy li::marker { color: var(--accent); }
+.copy strong { font-weight: 700; }
+.copy .btn { justify-self: start; margin-top: .5rem; }
+.hmw { position: relative; isolation: isolate; justify-self: start; max-width: 50rem; margin: .4rem 0; padding: clamp(1.1rem, 2.6vw, 1.7rem) clamp(1.4rem, 3.6vw, 2.4rem); color: var(--plate-ink); font: 800 clamp(1.2rem, 3cqi, 1.65rem)/1.28 var(--display); font-stretch: 108%; }
+.hmw::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--plate); clip-path: polygon(0 8px, 100% 0, 98.5% 100%, 1% calc(100% - 6px)); rotate: -1deg; }
+.hmw p { text-wrap: balance; }
+/* Contained slides paint their own letterbox in the stage color, so during the wipe the incoming slide fully covers the outgoing one, even when the two differ in shape */
+.deck-fit .deck-open img, .deck-fit .lb-shot img { object-fit: contain; background: var(--paper); }
+/* The wide boards (affinity map, task flow) open full size in a new tab, so they can be read and zoomed on a phone. The corner badge is the deck's zoom mark */
+.zoom-link { position: relative; display: block; cursor: zoom-in; }
+.zoom-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+@media (hover: hover) { .zoom-link:hover .deck-zoom { translate: -2px -2px; } }
+.deck-sketch { --deck-ar: 5 / 6; --deck-h: 62dvh; }
+.deck-screen { --deck-ar: 5 / 4; --deck-h: 56dvh; }
+
 @media (prefers-reduced-motion: reduce) {
   .nav-bar, .nav-bar.is-on, .nav-bar.is-on .plate, .btn, .proj-art { transition: none; }
   .pocket-icon { animation: none !important; }
@@ -297,7 +323,7 @@ p { margin: 0; text-wrap: pretty; }
         <li><a class="nav-bar" href="#bufflife" data-page="bufflife" style="--x:.95rem;--r:-3deg"><svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 0,100"/></svg>Buff Life</a></li>
         <li><a class="nav-bar" href="#project3" data-page="project3" style="--x:.1rem;--r:-6deg"><svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 0,100"/></svg>Cava Cognition</a></li>
         <li><a class="nav-bar" href="#project4" data-page="project4" style="--x:1.05rem;--r:-8deg"><svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 0,100"/></svg>Power Creep</a></li>
-        <li><a class="nav-bar" href="#project5" data-page="project5" style="--x:.35rem;--r:-4deg"><svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 0,100"/></svg>Roam Ready</a></li>
+        <li><a class="nav-bar" href="#cmzoo" data-page="cmzoo" style="--x:.35rem;--r:-4deg"><svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 0,100"/></svg>CMZoo</a></li>
         <li><a class="nav-bar" href="#resume" data-page="resume" style="--x:.75rem;--r:-7deg"><svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 0,100"/></svg>Resume</a></li>
       </ul>
       <div class="nav-cursor" aria-hidden="true"><span class="tri"></span></div>
@@ -349,11 +375,11 @@ p { margin: 0; text-wrap: pretty; }
               <p>A Python data analysis of how much stronger Pokémon cards have gotten from 1999 to 2024.</p>
             </div>
           </article>
-          <article class="proj" style="--x:0%" aria-labelledby="t-p5" data-in>
-            <a class="proj-art" href="#project5" tabindex="-1" aria-hidden="true"><span class="ph-art">Project image coming soon</span></a>
+          <article class="proj" style="--x:0%" aria-labelledby="t-cmzoo" data-in>
+            <a class="proj-art" href="#cmzoo" tabindex="-1" aria-hidden="true"><img src="assets/cmzoo/cmzoo-card.jpg" width="848" height="485" alt="Cheyenne Mountain Zoo redesign homepage"></a>
             <div class="proj-body">
-              <h3 class="h3" id="t-p5"><a class="proj-link" href="#project5">Roam Ready</a></h3>
-              <p>Senior Capstone Placeholder</p>
+              <h3 class="h3" id="t-cmzoo"><a class="proj-link" href="#cmzoo">UX Design</a></h3>
+              <p>A research-driven redesign of the Cheyenne Mountain Zoo's homepage and ticket flow, from usability tests to a clickable Figma prototype.</p>
             </div>
           </article>
         </div>
@@ -454,13 +480,192 @@ p { margin: 0; text-wrap: pretty; }
       </div>
     </section>
 
-    <section class="page" data-page="project5" aria-labelledby="h-p5">
-      <div class="page-inner">
-        <h1 class="h1" id="h-p5" tabindex="-1" data-in>Roam <span class="strong"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="2,8 99,0 97,100 0,90"/></svg>Ready</span></h1>
-        <div class="split">
-          <div class="copy" data-in><p>Senior Capstone Placeholder</p></div>
-          <figure class="frame shape-cut" style="--r:-1.5deg" data-in><span class="ph-art">Project image coming soon</span></figure>
-        </div>
+    <section class="page" data-page="cmzoo" aria-labelledby="h-cmzoo">
+      <div class="page-inner case">
+        <h1 class="h1" id="h-cmzoo" tabindex="-1" data-in>Cheyenne Mountain Zoo <span class="strong"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="1,9 100,0 97,100 0,93"/></svg>Redesign</span></h1>
+        <figure class="frame shape-lean layered" style="--r:-1.5deg" data-in><img src="assets/cmzoo/cmzoo-cover.jpg" width="1440" height="606" alt="Hi-fi homepage of the Cheyenne Mountain Zoo redesign: header and giraffe hero with Buy tickets and Know before you go buttons"></figure>
+
+        <section class="case-sec" aria-labelledby="cz-intro" data-in>
+          <h2 class="h2" id="cz-intro">Project introduction</h2>
+          <div class="case-cols case-cols-3">
+            <div class="copy">
+              <h3 class="h3">Summary</h3>
+              <p>For my UX Design 1 class, I redesigned the Cheyenne Mountain Zoo's homepage and ticket-buying flow. On the current site, buying tickets meant going through extra pages, guessing the price, combing through overwhelming information, and checking out on a sketchy separate site. The result is a clickable Figma prototype that puts key info up front and gets you from the homepage to your tickets without detours.</p>
+            </div>
+            <div class="copy">
+              <h3 class="h3">My role</h3>
+              <p>I was the only designer and researcher on this project. I ran the usability tests, organized results, and designed everything from the task flow and paper sketches to the final prototype.</p>
+            </div>
+            <div class="copy">
+              <h3 class="h3">The challenge</h3>
+              <p>My flow had to start on the homepage and end on a confirmation. Tickets had to be for a set date, time and age group, and everything was desktop only and built solo. The scenario for the prototype was buying tickets for two non-member adults on October 21 at 11AM.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-sec" aria-labelledby="cz-research">
+          <h2 class="h2" id="cz-research">Research</h2>
+          <div class="copy">
+            <h3 class="h3">Usability testing of the current site</h3>
+            <p>To see what was going wrong, I ran usability tests on cmzoo.org with 5 people who had experience with shopping online. Each person thought out loud while trying to buy tickets. Then I sorted my notes into an affinity map in FigJam, which came out to 10 themes.</p>
+            <p>The biggest pain points:</p>
+            <ul>
+              <li><strong>Too much digging to buy.</strong> "Get tickets" mostly led to more links instead of a booking page.</li>
+              <li><strong>The cost was a mystery.</strong> The price, plus a 75-cent fee, stayed hidden until the end.</li>
+              <li><strong>Strange redirect.</strong> Checkout jumped to a different-looking and branded site right when people were about to pay.</li>
+              <li><strong>Timed entry was confusing.</strong> People couldn't tell if their time was when to arrive or how long they could stay.</li>
+            </ul>
+            <p>That gave me three focuses: show prices and visit info up front, keep the order in view, and make checkout feel on-brand and smooth.</p>
+          </div>
+          <figure class="frame shape-quad" style="--r:1deg"><a class="zoom-link" href="assets/cmzoo/cmzoo-affinity-map.png" target="_blank" rel="noopener" aria-label="Open the affinity map full size (opens in a new tab)"><img src="assets/cmzoo/cmzoo-affinity-map.png" width="2000" height="956" alt="Affinity map in FigJam: three how might we statements above 10 themed groups of sticky notes from usability testing" loading="lazy" decoding="async"><span class="deck-zoom" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M12 3h5v5M8 17H3v-5M17 3l-5.5 5.5M3 17l5.5-5.5"/></svg></span></a></figure>
+          <blockquote class="hmw"><p>How might we give first-time visitors the info they need right away, with a smooth, on-brand path to buying tickets?</p></blockquote>
+        </section>
+
+        <section class="case-sec" aria-labelledby="cz-design">
+          <h2 class="h2" id="cz-design">Design</h2>
+          <div class="case-cols">
+            <div class="copy">
+              <h3 class="h3">Problem statement</h3>
+              <p>Visitors need to be able to buy tickets and find essential info in order to plan their visit, without excessive navigation and barriers.</p>
+            </div>
+            <div class="copy">
+              <h3 class="h3">Task flow</h3>
+              <p>Next, I mapped out a better path in FigJam. It starts on the homepage and ends on a confirmation that says your tickets are on the way to your email.</p>
+              <p>The flow has 9 steps: homepage, buy tickets, date, time, membership, ticket quantity, terms, payment and confirmation. Each step does one job, and every screen keeps the zoo's branding.</p>
+            </div>
+          </div>
+          <figure class="frame shape-cut" style="--r:-1deg"><a class="zoom-link" href="assets/cmzoo/cmzoo-task-flow.png" target="_blank" rel="noopener" aria-label="Open the task flow full size (opens in a new tab)"><img src="assets/cmzoo/cmzoo-task-flow.png" width="2000" height="557" alt="Proposed ticket task flow in FigJam: the problem statement above 9 steps from homepage, buy tickets, pick date, pick time, pick member type, ticket quantity, terms and conditions and payment details to confirmation" loading="lazy" decoding="async"><span class="deck-zoom" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M12 3h5v5M8 17H3v-5M17 3l-5.5 5.5M3 17l5.5-5.5"/></svg></span></a></figure>
+
+          <div class="deck-split">
+            <div class="copy">
+              <h3 class="h3">Low fidelity wireframes</h3>
+              <p>I sketched each screen by hand, header to footer. I also cut the "Buy tickets" step from my task flow, since a Buy tickets button in the header works from any page.</p>
+              <p>Every step is linked above so any previous step can be navigated back to, and a "Your order" card on the side fills in as you go. People in my research lost track of their date and total, so this keeps both in front of them.</p>
+              <p>Other fixes from research: a calendar legend, an arrival-window note, short terms, and Apple and Google Pay.</p>
+            </div>
+          <div class="deck deck-fit deck-sketch" role="region" aria-roledescription="carousel" aria-label="Lo-fi sketches" data-deck="cmzoo-lofi" data-src="assets/cmzoo/lofi/cmzoo-lofi-{n}.jpg" data-unit="sketch">
+            <div class="deck-stage layered">
+              <button class="deck-open" type="button" aria-label="View sketch 1 of 6 full screen">
+                <img src="assets/cmzoo/lofi/cmzoo-lofi-01.jpg" width="1358" height="1600" alt="" loading="lazy" decoding="async">
+                <span class="deck-slash" aria-hidden="true"></span>
+                <span class="deck-zoom" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M12 3h5v5M8 17H3v-5M17 3l-5.5 5.5M3 17l5.5-5.5"/></svg></span>
+              </button>
+            </div>
+            <div class="deck-bar">
+              <button class="deck-btn prev" type="button" aria-label="Previous sketch"><span class="arrow"></span></button>
+              <p class="deck-count" aria-hidden="true"><b>01</b> <span>/ 06</span></p>
+              <button class="deck-btn next" type="button" aria-label="Next sketch"><span class="arrow"></span></button>
+              <ol class="deck-ticks" aria-label="Jump to a sketch"></ol>
+            </div>
+            <p class="sr-only deck-status" aria-live="polite"></p>
+            <div class="sr-only deck-text-body"></div>
+          </div>
+          </div>
+
+          <div class="deck-split">
+            <div class="copy">
+              <h3 class="h3">Mid fidelity wireframes</h3>
+              <p>Next, I rebuilt the sketches in Figma as a clickable mid-fi prototype. Every screen has a default state and a filled-in state, so you can see it before and after someone uses it.</p>
+              <p>I also built reusable components, like the calendar day, time slot, ticket row and order card, to keep every screen consistent. I kept it grayscale and cut extras like banners and long copy, so the focus stayed on layout and flow.</p>
+            </div>
+          <div class="deck deck-fit deck-screen" role="region" aria-roledescription="carousel" aria-label="Mid-fi screens" data-deck="cmzoo-midfi" data-src="assets/cmzoo/midfi/cmzoo-midfi-{n}.png" data-unit="screen">
+            <div class="deck-stage layered">
+              <button class="deck-open" type="button" aria-label="View screen 1 of 6 full screen">
+                <img src="assets/cmzoo/midfi/cmzoo-midfi-01.png" width="1440" height="1096" alt="" loading="lazy" decoding="async">
+                <span class="deck-slash" aria-hidden="true"></span>
+                <span class="deck-zoom" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M12 3h5v5M8 17H3v-5M17 3l-5.5 5.5M3 17l5.5-5.5"/></svg></span>
+              </button>
+            </div>
+            <div class="deck-bar">
+              <button class="deck-btn prev" type="button" aria-label="Previous screen"><span class="arrow"></span></button>
+              <p class="deck-count" aria-hidden="true"><b>01</b> <span>/ 06</span></p>
+              <button class="deck-btn next" type="button" aria-label="Next screen"><span class="arrow"></span></button>
+              <ol class="deck-ticks" aria-label="Jump to a screen"></ol>
+            </div>
+            <p class="sr-only deck-status" aria-live="polite"></p>
+            <div class="sr-only deck-text-body"></div>
+          </div>
+          </div>
+
+          <div class="deck-split">
+            <div class="copy">
+              <h3 class="h3">High fidelity interactive prototype</h3>
+              <p>For hi-fi, I wanted the site to feel adventurous, family friendly and a little sketchy to further get away from the corporate minimalistic look. The palette follows the 60-30-10 rule (light background, pine green and teal, orange buttons), with Cabin Sketch headlines and Outfit for body text. I added real zoo photos and fact-checked the copy against cmzoo.org, so prices, entry times and policies are real. I also checked the key color pairs with WebAIM so they pass WCAG AA.</p>
+              <a class="btn" href="https://www.figma.com/proto/UZagdnnGarlUOI4MljEigw/CMZoo-%E2%80%94-Support-the-Zoo--Hi-Fi-?page-id=17%3A2006&amp;node-id=17-2016&amp;starting-point-node-id=17%3A2016&amp;scaling=scale-down-width" target="_blank" rel="noopener">Open the prototype<span class="sr-only"> in Figma (opens in a new tab)</span></a>
+            </div>
+          <div class="deck deck-fit deck-screen" role="region" aria-roledescription="carousel" aria-label="Hi-fi screens" data-deck="cmzoo-hifi" data-src="assets/cmzoo/hifi/cmzoo-hifi-{n}.png" data-unit="screen">
+            <div class="deck-stage layered">
+              <button class="deck-open" type="button" aria-label="View screen 1 of 6 full screen">
+                <img src="assets/cmzoo/hifi/cmzoo-hifi-01.png" width="1440" height="1281" alt="" loading="lazy" decoding="async">
+                <span class="deck-slash" aria-hidden="true"></span>
+                <span class="deck-zoom" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M12 3h5v5M8 17H3v-5M17 3l-5.5 5.5M3 17l5.5-5.5"/></svg></span>
+              </button>
+            </div>
+            <div class="deck-bar">
+              <button class="deck-btn prev" type="button" aria-label="Previous screen"><span class="arrow"></span></button>
+              <p class="deck-count" aria-hidden="true"><b>01</b> <span>/ 06</span></p>
+              <button class="deck-btn next" type="button" aria-label="Next screen"><span class="arrow"></span></button>
+              <ol class="deck-ticks" aria-label="Jump to a screen"></ol>
+            </div>
+            <p class="sr-only deck-status" aria-live="polite"></p>
+            <div class="sr-only deck-text-body"></div>
+          </div>
+          </div>
+
+          <div class="copy">
+            <h3 class="h3">Instructor feedback</h3>
+            <p>My instructor's feedback that I fixed on my mid and hi-fi was mostly about the details:</p>
+            <ul>
+              <li><strong>Button widths:</strong> paired buttons (hero, Apple Pay and Google Pay, confirmation) now span exactly 2 grid columns each.</li>
+              <li><strong>Ticket counter:</strong> the count is now a real input between the minus and plus buttons.</li>
+              <li><strong>Payment fields:</strong> each one is sized to what goes in it, so the card number is wide and the expiration and CVV are short.</li>
+              <li><strong>Footer spacing:</strong> every screen now ends exactly 80px above the footer.</li>
+              <li><strong>Real content:</strong> placeholder text became real copy and sample data.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="case-sec" aria-labelledby="cz-eval">
+          <h2 class="h2" id="cz-eval">Evaluation and results</h2>
+          <div class="case-cols">
+            <div class="copy">
+              <h3 class="h3">User testing process and pain points</h3>
+              <p>Once the hi-fi was clickable, I tested it with 4 people. They went screen by screen, thinking out loud, while I asked what was unclear and how they'd finish each screen. I got generally positive reception across the board, with one tester calling it seamless with no confusion.</p>
+              <p>The main pain points:</p>
+              <ul>
+                <li><strong>"Plan your visit" was unclear.</strong> It wasn't obvious what the button does or where it goes.</li>
+                <li><strong>No map.</strong> There was no zoo map or link to one on the homepage.</li>
+                <li><strong>The nav bar scrolls away.</strong> It'd be a handy way to buy tickets if it stayed visible while scrolling.</li>
+              </ul>
+            </div>
+            <div class="copy">
+              <h3 class="h3">Updates</h3>
+              <p>Based on testing, here are the updates I'm making to the final prototype:</p>
+              <ul>
+                <li><strong>Rename "Plan your visit"</strong> to "Know before you go," so the button says what you'll find.</li>
+                <li><strong>Add a zoo map link</strong> to the homepage, next to the parking and visit info.</li>
+                <li><strong>Make the nav bar sticky</strong> so "Buy tickets" is always one click away, no matter how far you scroll.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-sec" aria-labelledby="cz-reflect">
+          <h2 class="h2" id="cz-reflect">Reflection</h2>
+          <div class="case-cols">
+            <div class="copy">
+              <h3 class="h3">Future plans</h3>
+              <p>If I had more time, I'd design a mobile version next. One person in my research even bought his tickets on his phone in the parking lot. I'd design error and focus states too, like a declined card or a time slot selling out mid-checkout.</p>
+              <p>I'd also test with a wider mix of people, like parents with young kids and older visitors. Everyone in my first round of research was 20 or 21.</p>
+            </div>
+            <div class="copy">
+              <h3 class="h3">Conclusion</h3>
+              <p>My biggest takeaway is that good research makes design decisions way easier. Almost every choice in this flow, like the order card and the arrival window note, traces back to my affinity map.</p>
+              <p>I also learned how much small stuff matters: a 75-cent fee nobody explains or a vague button label is enough to make someone hesitate. Sticking to the grid and spacing rules is a big reason the final screens look clean and consistent.</p>
+              <p>Most of all, testing showed me things I'd stopped seeing after weeks with my own screens, so next time I'd test even earlier.</p>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
     <section class="page" data-page="resume" aria-label="Resume">
@@ -519,6 +724,75 @@ p { margin: 0; text-wrap: pretty; }
     </div>
   </div>
 </dialog>
+<dialog class="lightbox deck-fit deck-sketch" id="lb-cmzoo-lofi" aria-label="Lo-fi sketches, full screen">
+  <div class="lb-blot" aria-hidden="true"><i></i></div>
+  <div class="lb-inner">
+    <div class="lb-top">
+      <p class="deck-count" aria-hidden="true"><b>01</b> <span>/ 06</span></p>
+      <p class="lb-title"></p>
+      <button class="lb-close" type="button" aria-label="Close full screen view"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+    </div>
+    <div class="lb-stage">
+      <div class="lb-frame">
+        <div class="lb-shot">
+          <img src="assets/cmzoo/lofi/cmzoo-lofi-01.jpg" width="1358" height="1600" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="lb-bar">
+      <button class="deck-btn prev" type="button" aria-label="Previous sketch"><span class="arrow"></span></button>
+      <ol class="deck-ticks" aria-label="Jump to a sketch"></ol>
+      <button class="deck-btn next" type="button" aria-label="Next sketch"><span class="arrow"></span></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="lightbox deck-fit deck-screen" id="lb-cmzoo-midfi" aria-label="Mid-fi screens, full screen">
+  <div class="lb-blot" aria-hidden="true"><i></i></div>
+  <div class="lb-inner">
+    <div class="lb-top">
+      <p class="deck-count" aria-hidden="true"><b>01</b> <span>/ 06</span></p>
+      <p class="lb-title"></p>
+      <button class="lb-close" type="button" aria-label="Close full screen view"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+    </div>
+    <div class="lb-stage">
+      <div class="lb-frame">
+        <div class="lb-shot">
+          <img src="assets/cmzoo/midfi/cmzoo-midfi-01.png" width="1440" height="1096" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="lb-bar">
+      <button class="deck-btn prev" type="button" aria-label="Previous screen"><span class="arrow"></span></button>
+      <ol class="deck-ticks" aria-label="Jump to a screen"></ol>
+      <button class="deck-btn next" type="button" aria-label="Next screen"><span class="arrow"></span></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="lightbox deck-fit deck-screen" id="lb-cmzoo-hifi" aria-label="Hi-fi screens, full screen">
+  <div class="lb-blot" aria-hidden="true"><i></i></div>
+  <div class="lb-inner">
+    <div class="lb-top">
+      <p class="deck-count" aria-hidden="true"><b>01</b> <span>/ 06</span></p>
+      <p class="lb-title"></p>
+      <button class="lb-close" type="button" aria-label="Close full screen view"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+    </div>
+    <div class="lb-stage">
+      <div class="lb-frame">
+        <div class="lb-shot">
+          <img src="assets/cmzoo/hifi/cmzoo-hifi-01.png" width="1440" height="1281" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="lb-bar">
+      <button class="deck-btn prev" type="button" aria-label="Previous screen"><span class="arrow"></span></button>
+      <ol class="deck-ticks" aria-label="Jump to a screen"></ol>
+      <button class="deck-btn next" type="button" aria-label="Next screen"><span class="arrow"></span></button>
+    </div>
+  </div>
+</dialog>
+
 <script type="application/json" id="deck-data-cava">
 [
 {"title":"The Distributed Cognition of CAVA","heading":"The Distributed Cognition of CAVA","alt":"Title slide: The Distributed Cognition of CAVA, a fast casual business analysis by David Doctor, beside a CAVA bowl","html":"<p>A Fast Casual Business Analysis</p><p>By David Doctor</p>"},
@@ -550,6 +824,36 @@ p { margin: 0; text-wrap: pretty; }
 {"title":"The Process","heading":"The Process","html":"<p>Like mentioned before, I had three sets of data. The card data CSV and API would work together will the set data CSV would be its own individual process. With the card data the process was to collect the necessary data from both of them (Name, Year Release, HP, Evolutionary Stage), and mash them into one dataframe that I would be able to create a cohesive graph with.</p><p>The CSV was quite easy to work with, Pandas was able to quickly make a dataframe where the only challenge was to separate the base evolutionary stage from the “subtypes” category as Pokemon can have more than one subtype. For example you can have a basic EX and so forth</p><p>The API was a little more difficult as this one was much more complex and expansive, with endpoints and page flipping being my worst enemy. Once I was able to navigate through it was just like the same process as the CSV. After they were both cleaned and ready, I combined them and my first visualization.</p><p>As for the second graph, the set data was simple to clean and get ready for the plot, it was making the plot that was the most difficult part. There just were too many sets for that one small graph to handle, despite my best effort to even trim the fat of some promotional sets, I will say I’m not very happy with how it turned out and I hope to do better next time. But it's all about learning and getting better.</p>"},
 {"title":"The Results: highest HP by year","heading":"The Results","alt":"The Results: a line chart of the highest HP each year from 1999 to 2024, with one line each for Basic, Stage 1 and Stage 2 Pokémon","html":"<p>Chart: the highest HP of each year's cards from 1999 to 2024, with one line each for Basic, Stage 1 and Stage 2. All three lines start between 100 and 120 HP in the early 2000s and climb unevenly. Basic peaks at 300 HP in 2017 and 2019, all three dip between 2020 and 2022, and Stage 1 and Stage 2 both reach 340 HP by 2024.</p><p>One look at this graph and its clear just how bad power creep has gotten in Pokemon TCG. The most powerful Basic Pokemon of this year more than doubles the most powerful Stage 2 Pokemon of 1999. Both Stage 1 and 2 Pokemon have reached almost 350 HP.</p><p>Although you can notice that there might have been an attempt to cut down and lower the power of cards between 2020 and 2023. This was during the Sword and Shield expansion, something that wasn’t too popular amongst players, maybe that’s why they doubled down and went even higher HP in the 2024, especially with the introduction of a new mechanic called Terra Pokemon.</p>"},
 {"title":"The Results: highest HP by set","heading":"The Results","alt":"The Results: a bar chart of the highest HP in each Pokémon TCG set, one bar per set","html":"<p>Chart: the highest HP in each card set, one bar per set ordered by set name, ranging from 60 to 340 HP. The McDonald's Collection promo sets sit among the lowest bars.</p><p>I understand it’s a hard graph to read but allow me to help guide you through it. You’ll notice a big inconsistency in power between sets. Most of the lowered powered sets are from promotional packs with McDonalds or other companies.</p><p>The ones that are higher are usually tied in with a Pokemon video game coming out around the same time. It’s clear how the Pokemon Company carefully select which sets are going to be more powerful based off what could get more of their property sold.</p>"}
+]
+</script>
+<script type="application/json" id="deck-data-cmzoo-lofi">
+[
+{"title": "Date", "heading": "Lo-fi sketch: Date", "alt": "Hand-drawn lo-fi sketch of the date screen: a note that Buy tickets sits in the header on every page, the step links, an October 2026 calendar with a legend, and the Your order card", "html": "<p>Choose your date. A note above the screen says users can buy tickets from any page, since Buy tickets will be in the header. The step links read Date, Time, Memberships, Tickets, Terms and Payment. An October 2026 calendar has a legend for available, few left, unavailable and selected days, and the Your order card on the side lists the date, time and tickets with a $0 total and a Continue button.</p>"},
+{"title": "Time", "heading": "Lo-fi sketch: Time", "alt": "Hand-drawn lo-fi sketch of the time screen: Wednesday, October 21 with a Change link, an arrival window note, morning and afternoon time slots, and the Your order card", "html": "<p>Choose your arrival time. Wednesday, October 21 with a Change link, then a note that this is an arrival window. Boxes for the morning and afternoon time slots, and the Your order card with the date, 11 AM, Continue and Back.</p>"},
+{"title": "Tickets", "heading": "Lo-fi sketch: Tickets", "alt": "Hand-drawn lo-fi sketch of the tickets screen: adult, senior, child and toddler rows with prices and counts, 2 adults chosen, and the Your order card with the fee and total", "html": "<p>How many tickets? Rows for adult, senior, child and toddler, each with an age range, a price and a count; adult is set to 2 and toddlers are free. The Your order card lists 2 adults, the fee and the total, with Continue and Back.</p>"},
+{"title": "Terms", "heading": "Lo-fi sketch: Terms", "alt": "Hand-drawn lo-fi sketch of the terms screen: short terms, a link to read the full terms, an I agree to terms checkbox, and the Your order card", "html": "<p>Review the terms: no refunds, arrive in your time frame, and a link to read the full terms. Below them is an I agree to terms checkbox, with the Your order card on the side.</p>"},
+{"title": "Payment", "heading": "Lo-fi sketch: Payment", "alt": "Hand-drawn lo-fi sketch of the payment screen: Apple Pay and Google Pay buttons, contact fields, card fields, and the Your order card with Pay and Back buttons", "html": "<p>Payment. Apple Pay and Google Pay buttons, contact fields for first name, last name, email and phone, and card details for the card number, expiration and security code. The Your order card ends with Pay and Back buttons.</p>"},
+{"title": "Confirmation", "heading": "Lo-fi sketch: Confirmation", "alt": "Hand-drawn lo-fi sketch of the confirmation screen: You're good to go with an order number, the order summary, a QR code, and buttons to email the tickets or download a PDF", "html": "<p>You're good to go! An order number with Back to home and Add to calendar buttons, then the order summary (Wednesday, October 21, non-member, 2 adults), a QR code, and Send to email and PDF download buttons.</p>"}
+]
+</script>
+<script type="application/json" id="deck-data-cmzoo-midfi">
+[
+{"title": "Date", "heading": "Mid-fi: Date", "alt": "Mid-fi date screen in grayscale: an October 2026 calendar with a price under each open day and Wednesday, October 21 selected, beside the Your order card", "html": "<p>Choose your visit date. Prices are for one adult arriving in the morning. The October 2026 calendar shows a price under each open day, with Wednesday, October 21 selected and a legend for available, selected and unavailable days. The Your order card shows the date, with Continue to time and Back buttons.</p>"},
+{"title": "Time", "heading": "Mid-fi: Time", "alt": "Mid-fi time screen: morning and afternoon time slots with 11:00 AM selected, beside the Your order card", "html": "<p>Choose your arrival time for Wednesday, October 21, 2026, with a Change date link. Morning and afternoon slots each show whether they are available, have a few left, are sold out or are the last entry; 11:00 AM is selected. The Your order card adds the time, with Continue to membership and Back.</p>"},
+{"title": "Tickets", "heading": "Mid-fi: Tickets", "alt": "Mid-fi tickets screen: adult, senior, child and toddler rows with minus and plus counters and 2 adults chosen, beside the Your order card", "html": "<p>How many tickets? Non-member prices for Wednesday, October 21 at 11:00 AM. Rows for adult, senior, child and toddler each show an age range, a price and a counter between minus and plus buttons; adult is set to 2. The Your order card shows non-member, 2 adults and the total, with Continue to terms and Back.</p>"},
+{"title": "Terms", "heading": "Mid-fi: Terms", "alt": "Mid-fi terms screen: three short terms with checkmarks, a link to the full terms, and a checked agreement box, beside the Your order card", "html": "<p>Review the terms. All sales are final, arrive within 30 minutes of 11:00 AM, and tickets are emailed to you, plus a link to the full terms and conditions. The I agree to the terms and conditions box is checked, and the Your order card has Continue to payment and Back.</p>"},
+{"title": "Payment", "heading": "Mid-fi: Payment", "alt": "Mid-fi payment screen: Apple Pay and Google Pay buttons, contact and card fields, and the Your order card with a Pay button", "html": "<p>Payment. Enter your details to get your tickets by email. Express checkout with Apple Pay and Google Pay, then contact information (first and last name, email and an optional phone) and card details (card number, expiration date, security code and billing ZIP code). The Your order card ends with Pay and Back buttons.</p>"},
+{"title": "Confirmation", "heading": "Mid-fi: Confirmation", "alt": "Mid-fi confirmation screen: You're all set with an order number, an email notice, the visit details beside a QR code, and Before you go cards", "html": "<p>You're all set! An order number with Back to homepage and Add to calendar buttons, and buttons to add the tickets to a phone wallet, download a PDF or print them. A notice says the tickets were emailed, with a Resend email button. Your visit lists the date, the arrival window and the 2 adult non-member tickets beside the QR code, and Before you go cards cover parking and directions, getting around and today's schedule.</p>"}
+]
+</script>
+<script type="application/json" id="deck-data-cmzoo-hifi">
+[
+{"title": "Date", "heading": "Hi-fi: Date", "alt": "Hi-fi date screen: the pine header, an October 2026 calendar with Wednesday, October 21 selected in teal, and the Your order card with an orange Continue to time button", "html": "<p>Choose your visit date, in the hi-fi palette: a pine header and footer, teal for the selected day and orange buttons. The calendar shows a price under each open day with October 21 selected, and the Your order card shows the date with Continue to time and Back.</p>"},
+{"title": "Time", "heading": "Hi-fi: Time", "alt": "Hi-fi time screen: morning and afternoon slots with 11:00 AM selected in teal, beside the Your order card", "html": "<p>Choose your arrival time for Wednesday, October 21, 2026, with a Change date link. The morning and afternoon slots show availability, 11:00 AM is selected in teal, and the Your order card has Continue to membership and Back.</p>"},
+{"title": "Tickets", "heading": "Hi-fi: Tickets", "alt": "Hi-fi tickets screen: the adult row highlighted with 2 tickets, senior, child and toddler rows with counters, and the Your order card", "html": "<p>How many tickets? Non-member prices for Wednesday, October 21 at 11:00 AM. The adult row is highlighted with 2 tickets, followed by senior, child and toddler rows with counters. The Your order card shows non-member, 2 adults and the total, with Continue to terms and Back.</p>"},
+{"title": "Terms", "heading": "Hi-fi: Terms", "alt": "Hi-fi terms screen: three short terms, a link to the full terms, the agreement box checked, and the Your order card", "html": "<p>Review the terms. All sales are final, arrive within 30 minutes of 11:00 AM, and tickets are emailed to you, with a link to the full terms and conditions. The agreement box is checked, and the Your order card has Continue to payment and Back.</p>"},
+{"title": "Payment", "heading": "Hi-fi: Payment", "alt": "Hi-fi payment screen: Apple Pay and Google Pay, filled-in contact and card fields, and the Your order card with an orange Pay button", "html": "<p>Payment. Express checkout with Apple Pay and Google Pay, then contact information and card details filled in with sample data. The Your order card ends with an orange Pay button and Back.</p>"},
+{"title": "Confirmation", "heading": "Hi-fi: Confirmation", "alt": "Hi-fi confirmation screen: You're all set with an order number, an email notice, the visit details with a QR code, a Make a day of it photo card, and Before you go cards", "html": "<p>You're all set! An order number with Back to homepage and Add to calendar buttons, and buttons to add the tickets to a phone wallet, download a PDF or print them. A notice confirms the tickets were emailed. Your visit lists the date, the arrival window and the 2 adult non-member tickets beside the QR code, a photo card suggests ways to make a day of it, and Before you go cards cover parking and directions, getting around and today's schedule.</p>"}
 ]
 </script>
 <script>

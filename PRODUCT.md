@@ -30,7 +30,7 @@ _Open:_ a sharper one-line positioning statement hasn't been written with the us
 
 ## Operating Context
 
-- **The site** is `site/index.html` in this repo: 7 pages in one file with hash routing. Home, Doctor's Brew, Buff Life, Cava Cognition, Power Creep, Roam Ready (the senior capstone, a placeholder for now), and Resume.
+- **The site** is `site/index.html` in this repo: 7 pages in one file with hash routing. Home, Doctor's Brew, Buff Life, Cava Cognition, Power Creep, CMZoo (the Cheyenne Mountain Zoo case study, which replaced the Roam Ready placeholder on 2026-12-09), and Resume.
 - **The previous site** (the teal/coral 4-page version) is archived in `archive/old-site/`. The original portfolio is also backed up in git elsewhere.
 - Visitors leave the site for LinkedIn (`linkedin.com/in/davidrdoctor/`) and the resume PDF.
 - **Not deployed yet.** The repo can publish `site/` to GitHub Pages through a manual workflow. The host and domain are still undecided.
@@ -42,7 +42,7 @@ _Open:_ a sharper one-line positioning statement hasn't been written with the us
 - **Content phase:**
   - Existing copy is frozen until the user lifts it: the Home, Brew, Buff Life and Resume text, page titles and alt text.
   - New projects are being added on the user's request. They're written in the user's voice (see Brand Commitments) and confirmed with them.
-- **Projects:** Doctor's Brew, Buff Life, Cava Cognition and Power Creep (the Pokémon card analysis), plus Roam Ready, the user's senior capstone (a placeholder for now).
+- **Projects:** Doctor's Brew, Buff Life, Cava Cognition and Power Creep (the Pokémon card analysis), plus CMZoo, a UX Design 1 case study (a Cheyenne Mountain Zoo homepage and ticket-flow redesign). Roam Ready, the user's senior capstone, came off the site on 2026-12-09 and can return when its content is ready.
   - Other candidates on the resume:
     - the Spectrum internship work, probably under NDA, so ask before showing anything
     - dashboard work
@@ -54,7 +54,7 @@ _Open:_ a sharper one-line positioning statement hasn't been written with the us
   - The originals live in `sources/<page>/` and are never deployed. The 89.7 MB full-length reel stays outside the repo.
   - `sources/buff-life/bufflife2.png` is only 462px wide, so a 2× re-export from Figma is needed.
 - **Private working files:** everything outside `site/`: `HANDOFF.md`, `PRODUCT.md`, `FOR-LATER.md`, `DESIGN.md` (when written), `sources/`, `tools/`, `archive/`, `.impeccable/` and `.claude/`. Only `site/` is deployed.
-- **Undecided:** host and domain; content for Roam Ready (project 5); whether more projects follow; copy changes to existing pages; whether the repo is public.
+- **Undecided:** host and domain; when Roam Ready (the capstone) returns; whether more projects follow; copy changes to existing pages; whether the repo is public.
 
 ## Brand Commitments
 
@@ -93,6 +93,7 @@ All paths are in `sources/` unless noted.
   - It was the final project for **Programming for Information Science** (the user, 2026-10-11).
   - The page write-up was drafted from the PDF (2026-10-11). The user set the h1 ("It's... A Little Too Effective?") and named the class; P1 and the card text haven't been explicitly confirmed.
   - The home-card art recreates the user's cover lockup ("Power Creep In" over the Pokémon TCG logo, without the byline). The clean logo comes from Bulbapedia (`power-creep/pokemon-tcg-logo-original.png`), downloaded with the user's OK.
+- **CMZoo:** the case study text is David's Claude Doc "Cheyenne Mountain Zoo case study". Originals in `cmzoo/`: lo-fi sketch photos, mid-fi screens, the affinity map and task flow from FigJam, and the hi-fi V2 screens from the Figma file "CMZoo — Support the Zoo (Hi-Fi)".
 - **Roam Ready:** nothing yet; the capstone's files go in `roam-ready/`.
 - **Resume:** `resume/David Doctor Resume F26.pdf`, the current one, supplied 2026-10-11. The site serves a copy as `site/assets/resume/David-Doctor-Resume.pdf`, and `site/assets/resume/resume-preview.png` is rendered from it. Its summary reads "Designer and analyst focused on user experience. Working end to end, from user research and interface design to front-end and back-end implementation." The older S26 resume is in `archive/resume-s26/`.
 - **None of these exist:** testimonials, client work, measured project outcomes, or interviews with Cava staff. Don't invent quotes, metrics, research results or testimonials.

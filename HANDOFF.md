@@ -30,6 +30,8 @@ _Updated 2026-10-11, late night: the project was exported from its old Dropbox f
 | `sources/buff-life/` | `bufflife1.png` (logo), `bufflife2.png` (app design, only 462px wide) | no |
 | `sources/cava-cognition/` | `Cava Grill Analysis.pptx` (19 slides), `cava-logo-original.png`, `cava-logo-black-text.png` (the cut-out logo in its original colors) | no |
 | `sources/power-creep/` | `Power Creep Final Write Up.pdf` (6 pages), `pokemon-tcg-logo-original.png` (4920×2515, Bulbapedia) | no |
+| `site/assets/cmzoo/` | `cmzoo-cover.jpg` (page hero, 1440x606), `cmzoo-card.jpg` (home card), `cmzoo-affinity-map.png` and `cmzoo-task-flow.png` (2000 wide), `lofi/cmzoo-lofi-01..06.jpg`, `midfi/cmzoo-midfi-01..06.png`, `hifi/cmzoo-hifi-01..06.png` | yes |
+| `sources/cmzoo/` | originals: `lofi/` (David's 9 sketch photos), `midfi/`, `hifi-v2/` (Figma exports of High Fidelity V2), the FigJam affinity map and task flow | no |
 | `sources/roam-ready/` | empty; the capstone's files go here | no |
 | `sources/resume/` | `David Doctor Resume F26.pdf` (the current resume) | no |
 | `tools/` | `serve.ps1` (local preview server) and the image/PDF scripts listed under "Environment gotchas" | no |
@@ -42,7 +44,8 @@ _Updated 2026-10-11, late night: the project was exported from its old Dropbox f
 
 ## Artifacts on claude.ai (private review links; the user shares them from the Share menu)
 
-- **Portfolio Motion Prototype**, pinned, version 26 (tab title "David Doctor Portfolio" since v26): https://claude.ai/artifact/L29t96tdQ7fWdWfTzU4R2k
+- **Portfolio Motion Prototype**, pinned (tab title "David Doctor Portfolio"): https://claude.ai/artifact/L29t96tdQ7fWdWfTzU4R2k
+  - **2026-12-09:** republished from the repo for the first time, with the CMZoo page: `site/index.html` plus every `assets/...` file the page uses (59 files), in replace mode, so the old `media/` copies and `resume.pdf` are gone. From now on, republish with `assets/` paths. The artifact is private to the user until they share it.
   - Until now it was published from the old `.impeccable/prototypes/site-demo.html`, with media uploaded at the old `media/…` paths and the resume uploaded as `resume.pdf`.
   - **To keep using it from the repo:** read it first, then publish `site/index.html` to that URL with `files` mapping every `assets/…` path the page uses. The first publish from the repo must upload them all, because the artifact holds them under the old names.
   - The 22.5MB reel can't be uploaded (the per-file limit is 15MB).
@@ -84,7 +87,7 @@ _Updated 2026-10-11, late night: the project was exported from its old Dropbox f
 - **No sideways scrolling:** `.page { overflow-x: hidden }`, because tilted plates poke a few pixels past phone edges.
 
 ### Menu ("the mix": Persona 3 Reload geometry with some Persona 5 angle)
-- **The 7 bars, in order:** Home, Doctor's Brew, Buff Life, Cava Cognition, Power Creep, Roam Ready, Resume.
+- **The 7 bars, in order:** Home, Doctor's Brew, Buff Life, Cava Cognition, Power Creep, CMZoo, Resume. CMZoo took Roam Ready's slot and offsets on 2026-12-09 (the user's call).
 - **Placement:** the bars sit on **one straight vertical line with irregular offsets**, not a cascade. The user explicitly asked for this.
   - Offsets: `.6, .15, .95, .1, 1.05, .35, .75rem`. Drift is 0.8px per 100px.
   - Angles run from −3° to −8°. Text is 1.15rem Archivo 800; the gap between bars is 0.85rem.
@@ -94,7 +97,7 @@ _Updated 2026-10-11, late night: the project was exported from its old Dropbox f
 - **Fit rule:** every bar, selected and scaled (about +8% width), must clear the sidebar's slanted edge. Recheck this whenever a label changes (method under "How to work").
   - "Cava Cognition" is the tightest, with 20px to spare at 1366×768.
   - "Power Creep" has at least 45px to spare at 1366, 1562 and 1920.
-  - "Roam Ready" has 59px at 1366×768 and 70px at 1920×1080. The phone band stayed 223px.
+  - "CMZoo" has about 110px to spare at 1280–1440 and 127px at 1920 (measured with the real fonts, 2026-12-09).
 
 ### Pictures and frames
 - **Pictures and body text stay straight.** Only the plates behind them are angled.
@@ -190,7 +193,8 @@ _Updated 2026-10-11, late night: the project was exported from its old Dropbox f
 | `#bufflife` | Buff Life | `buff-life/` | Existing copy, reel poster `shape-chamfer`, app screen `shape-wedge layered` +1.5° |
 | `#project3` | Cava Cognition | `cava-cognition/` | Done |
 | `#project4` | Power Creep | `power-creep/` | Built 2026-10-11 from the user's PDF; some copy awaits the user's OK |
-| `#project5` | Roam Ready | none yet | The user's senior capstone, still a placeholder. Card title "Roam Ready"; card text and page text both read "Senior Capstone Placeholder" (the user's wording); h1 "Roam [Ready]"; placeholder art in a `shape-cut` frame |
+| `#cmzoo` | CMZoo | `cmzoo/` | Added 2026-12-09 in place of Roam Ready (see "CMZoo page" below). Card title "UX Design" and its one-line description were drafted by Claude and await the user's OK |
+| (removed) | Roam Ready | none yet | Taken off the site 2026-12-09; it was the user's senior capstone placeholder. Card title "Roam Ready"; card text and page text both read "Senior Capstone Placeholder" (the user's wording); h1 "Roam [Ready]"; placeholder art in a `shape-cut` frame |
 | `#resume` | Resume | `resume/` | Resume preview and PDF download (F26) |
 
 The hashes are historical (`#project3` is Cava). Changing them breaks nothing internally, but keep them stable once the site is public.
@@ -216,6 +220,18 @@ The hashes are historical (`#project3` is Cava). Changing them breaks nothing in
   - Rebuild with `tools/power-creep-lockup.ps1 -Pdf <pdf> -Logo <png> -Out <png> [-LogoWidth 1000] [-Color '#ffffff']`.
 - **Page:** h1 "It's... A Little [Too] Effective?", the user's wording, with "Too" on the yellow highlight. P2 opens "This was a final project for my Programming for Information Science class, where I used…". The text, alternatives and the PDF's typos are in `.impeccable/drafts/power-creep-content-draft.md`.
 - **Open:** the user's OK on the menu label, card text and P1. They edited the h1 and P2 directly, which suggests the rest is accepted, but they haven't said so.
+
+### CMZoo page (`#cmzoo`, added 2026-12-09)
+- **What it is:** the user's UX Design 1 case study (a Cheyenne Mountain Zoo homepage and ticket-flow redesign), ported word for word from their Claude Doc "Cheyenne Mountain Zoo case study". It's a long read with the case study's own headings and bullets, unlike the two-paragraph project pages, because the user asked for the case study itself. Edit the copy in the doc first, then here.
+- **Layout:** `.page-inner.case` (not `.fit`; it scrolls). Each `.case-sec` is an `.h2` plus content; `.case-cols` puts subsections side by side from a 52rem container (`.case-cols-3` gives 3 from 60rem). Lists in `.copy` get yellow markers. The how-might-we statement is a `.hmw` blockquote on a blue plate (white on `--plate`, 6.5:1).
+- **Frames:** the cover is `shape-lean layered` at -1.5°, the affinity map `shape-quad` at +1°, the task flow `shape-cut` at -1°. The two wide boards are wrapped in `.zoom-link` (opens the image full size in a new tab, with the deck's yellow zoom badge), so they can be read on a phone.
+- **Decks:** three, built from the same script: `cmzoo-lofi` (6 sketch photos, `data-unit="sketch"`), `cmzoo-midfi` and `cmzoo-hifi` (6 screens each, `data-unit="screen"`). They add two modifiers, on both the `.deck` and its dialog:
+  - `.deck-fit`: `object-fit: contain` with the stage color painted behind each slide, because the screens differ in height. The painted letterbox also stops the outgoing slide from showing around the incoming one during the wipe.
+  - `.deck-sketch` (`--deck-ar: 5 / 6; --deck-h: 62dvh`) and `.deck-screen` (`--deck-ar: 5 / 4; --deck-h: 56dvh`).
+- **Entrances:** only the h1, the cover and the intro section carry `data-in`, so the long page doesn't queue dozens of staggered entrances.
+- **Prototype link:** "Open the prototype" goes to the Figma prototype of High Fidelity V2 in "CMZoo — Support the Zoo (Hi-Fi)", flow "Buy 2 adult tickets" from the homepage. Visitors can open it only if the Figma file is shared as "Anyone with the link can view".
+- **Checked 2026-12-09** (headless Chrome with the real fonts, from Fontsource): no sideways scroll at 320, 375, 812×375, 1280×600, 1366, 1440, 1920 and 2560, or at 200% zoom and a doubled root font size; every image, slide and alt text present; contrast passes; each deck pages and opens and closes full screen; Impeccable's detector is clean.
+- **Known, not fixed:** at 320px wide every deck's controls wrap to three rows (the counter's 5.6em min-width), on every deck page, not just this one. Desktop screens are small in a phone's full-screen view.
 
 ## How to work on the site
 
