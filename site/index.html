@@ -277,9 +277,10 @@ p { margin: 0; text-wrap: pretty; }
 .case { gap: clamp(2.2rem, 5vw, 3.4rem); }
 .case-sec { display: grid; gap: 1.6rem; min-width: 0; }
 .case-sec > .h2 { margin-bottom: .2rem; }
-.case-cols { display: grid; gap: 1.8rem clamp(1.5rem, 4vw, 3rem); align-items: start; }
-@container (min-width: 52rem) { .case-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container (min-width: 60rem) { .case-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* The case study reads top to bottom like the doc: each subsection stacks its copy, then its picture or deck, in one column at every width */
+.case-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.2rem; min-width: 0; }
+.case-stack:has(> .deck) { gap: 1.4rem; }
+.case-sec > .frame + .case-stack, .case-stack + .case-stack, .case-stack + .copy { margin-top: .8rem; }
 .copy > .h3 { margin-bottom: -.35rem; }
 .copy ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .6rem; }
 .copy li { padding-left: .2rem; }
@@ -487,7 +488,7 @@ p { margin: 0; text-wrap: pretty; }
 
         <section class="case-sec" aria-labelledby="cz-intro" data-in>
           <h2 class="h2" id="cz-intro">Project introduction</h2>
-          <div class="case-cols case-cols-3">
+          <div class="case-stack">
             <div class="copy">
               <h3 class="h3">Summary</h3>
               <p>For my UX Design 1 class, I redesigned the Cheyenne Mountain Zoo's homepage and ticket-buying flow. On the current site, buying tickets meant going through extra pages, guessing the price, combing through overwhelming information, and checking out on a sketchy separate site. The result is a clickable Figma prototype that puts key info up front and gets you from the homepage to your tickets without detours.</p>
@@ -523,7 +524,7 @@ p { margin: 0; text-wrap: pretty; }
 
         <section class="case-sec" aria-labelledby="cz-design">
           <h2 class="h2" id="cz-design">Design</h2>
-          <div class="case-cols">
+          <div class="case-stack">
             <div class="copy">
               <h3 class="h3">Problem statement</h3>
               <p>Visitors need to be able to buy tickets and find essential info in order to plan their visit, without excessive navigation and barriers.</p>
@@ -536,7 +537,7 @@ p { margin: 0; text-wrap: pretty; }
           </div>
           <figure class="frame shape-cut" style="--r:-1deg"><a class="zoom-link" href="assets/cmzoo/cmzoo-task-flow.png" target="_blank" rel="noopener" aria-label="Open the task flow full size (opens in a new tab)"><img src="assets/cmzoo/cmzoo-task-flow.png" width="2000" height="557" alt="Proposed ticket task flow in FigJam: the problem statement above 9 steps from homepage, buy tickets, pick date, pick time, pick member type, ticket quantity, terms and conditions and payment details to confirmation" loading="lazy" decoding="async"><span class="deck-zoom" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M12 3h5v5M8 17H3v-5M17 3l-5.5 5.5M3 17l5.5-5.5"/></svg></span></a></figure>
 
-          <div class="deck-split">
+          <div class="case-stack">
             <div class="copy">
               <h3 class="h3">Low fidelity wireframes</h3>
               <p>I sketched each screen by hand, header to footer. I also cut the "Buy tickets" step from my task flow, since a Buy tickets button in the header works from any page.</p>
@@ -562,7 +563,7 @@ p { margin: 0; text-wrap: pretty; }
           </div>
           </div>
 
-          <div class="deck-split">
+          <div class="case-stack">
             <div class="copy">
               <h3 class="h3">Mid fidelity wireframes</h3>
               <p>Next, I rebuilt the sketches in Figma as a clickable mid-fi prototype. Every screen has a default state and a filled-in state, so you can see it before and after someone uses it.</p>
@@ -587,7 +588,7 @@ p { margin: 0; text-wrap: pretty; }
           </div>
           </div>
 
-          <div class="deck-split">
+          <div class="case-stack">
             <div class="copy">
               <h3 class="h3">High fidelity interactive prototype</h3>
               <p>For hi-fi, I wanted the site to feel adventurous, family friendly and a little sketchy to further get away from the corporate minimalistic look. The palette follows the 60-30-10 rule (light background, pine green and teal, orange buttons), with Cabin Sketch headlines and Outfit for body text. I added real zoo photos and fact-checked the copy against cmzoo.org, so prices, entry times and policies are real. I also checked the key color pairs with WebAIM so they pass WCAG AA.</p>
@@ -627,7 +628,7 @@ p { margin: 0; text-wrap: pretty; }
 
         <section class="case-sec" aria-labelledby="cz-eval">
           <h2 class="h2" id="cz-eval">Evaluation and results</h2>
-          <div class="case-cols">
+          <div class="case-stack">
             <div class="copy">
               <h3 class="h3">User testing process and pain points</h3>
               <p>Once the hi-fi was clickable, I tested it with 4 people. They went screen by screen, thinking out loud, while I asked what was unclear and how they'd finish each screen. I got generally positive reception across the board, with one tester calling it seamless with no confusion.</p>
@@ -652,7 +653,7 @@ p { margin: 0; text-wrap: pretty; }
 
         <section class="case-sec" aria-labelledby="cz-reflect">
           <h2 class="h2" id="cz-reflect">Reflection</h2>
-          <div class="case-cols">
+          <div class="case-stack">
             <div class="copy">
               <h3 class="h3">Future plans</h3>
               <p>If I had more time, I'd design a mobile version next. One person in my research even bought his tickets on his phone in the parking lot. I'd design error and focus states too, like a declined card or a time slot selling out mid-checkout.</p>
