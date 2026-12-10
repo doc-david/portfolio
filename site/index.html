@@ -905,6 +905,8 @@ document.querySelectorAll('.deck[data-deck]').forEach((deck) => {
     const alt = v.root === lb ? altOf(i) : '';
     if (reduce || !v.live() || v.root === lb) { base.src = src(i); base.alt = alt; return; }
     const inc = base.cloneNode();
+    /* The clone must load right away: a lazy copy starts fully clipped, so the browser treats it as off screen, never loads it, and the wipe waits forever (the first click looked dead) */
+    inc.loading = 'eager';
     inc.classList.add('incoming');
     inc.style.clipPath = FROM[dir];
     inc.src = src(i);
