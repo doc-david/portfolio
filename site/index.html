@@ -146,6 +146,9 @@ p { margin: 0; text-wrap: pretty; }
   clip-path: polygon(0 4%, 100% 0, 96% 100%, 3% 95%); rotate: calc(var(--r, -2deg) * -1);
 }
 .frame img { width: 100%; }
+/* A full-bleed frame: the picture itself takes the plate's shape and tilt, so it fills the plate edge to edge (CMZoo cover) */
+.frame-fill { padding: 0; }
+.frame-fill img { display: block; height: auto; clip-path: var(--clip); rotate: var(--r, -2deg); }
 .note { margin-top: .7rem; font: 400 .68rem/1.5 var(--mono); color: var(--ink-2); }
 
 /* Home */
@@ -484,7 +487,7 @@ p { margin: 0; text-wrap: pretty; }
     <section class="page" data-page="cmzoo" aria-labelledby="h-cmzoo">
       <div class="page-inner case">
         <h1 class="h1" id="h-cmzoo" tabindex="-1" data-in>Cheyenne Mountain Zoo <span class="strong"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="1,9 100,0 97,100 0,93"/></svg>Redesign</span></h1>
-        <figure class="frame shape-lean layered" style="--r:-1.5deg" data-in><img src="assets/cmzoo/cmzoo-cover.jpg" width="1440" height="606" alt="Hi-fi homepage of the Cheyenne Mountain Zoo redesign: header and giraffe hero with Buy tickets and Know before you go buttons"></figure>
+        <figure class="frame frame-fill shape-lean layered" style="--r:-1.5deg" data-in><img src="assets/cmzoo/cmzoo-cover.jpg" width="1440" height="606" alt="Hi-fi homepage of the Cheyenne Mountain Zoo redesign: header and giraffe hero with Buy tickets and Know before you go buttons"></figure>
 
         <section class="case-sec" aria-labelledby="cz-intro" data-in>
           <h2 class="h2" id="cz-intro">Project introduction</h2>
