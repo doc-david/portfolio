@@ -276,7 +276,7 @@ p { margin: 0; text-wrap: pretty; }
 /* Case study (CMZoo): a long read that scrolls. Each section gets more room above its heading than below it, single pictures sit on the angled plates, and every set of screens is a slide deck. Screens and sketches come in different heights, so those decks show each one whole on the dark stage instead of cropping it */
 .case { gap: clamp(2.2rem, 5vw, 3.4rem); }
 .case-sec { display: grid; gap: 1.6rem; min-width: 0; }
-.case-sec > .h2 { margin-bottom: .2rem; }
+.case-sec > .h2 { margin-bottom: .2rem; rotate: none; }
 /* The case study reads top to bottom like the doc: each subsection stacks its copy, then its picture or deck, in one column at every width */
 .case-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.2rem; min-width: 0; }
 .case-stack:has(> .deck) { gap: 1.4rem; }
