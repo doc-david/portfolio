@@ -148,6 +148,8 @@ p { margin: 0; text-wrap: pretty; }
 .frame img { width: 100%; }
 /* A full-bleed frame: the picture fills the gray plate edge to edge and stays straight; only the blue plate behind it keeps the tilt (CMZoo cover) */
 .frame-fill { padding: 0; }
+/* A small screenshot (the testing notes) keeps near its own size instead of stretching across the column */
+.case-shot { width: min(100%, 48rem); }
 .frame-fill::before { clip-path: none; rotate: none; }
 .frame-fill img { display: block; height: auto; }
 .note { margin-top: .7rem; font: 400 .68rem/1.5 var(--mono); color: var(--ink-2); }
@@ -643,13 +645,14 @@ p { margin: 0; text-wrap: pretty; }
                 <li><strong>The nav bar scrolls away.</strong> It'd be a handy way to buy tickets if it stayed visible while scrolling.</li>
               </ul>
             </div>
+            <figure class="frame shape-wedge case-shot" style="--r:1deg"><img src="assets/cmzoo/cmzoo-testing-notes.png" width="768" height="340" alt="My discussion guide from user testing: the pretest interview questions with my notes on a 21-year-old participant, who last visited the Denver Zoo and bought tickets on his phone in the parking lot" loading="lazy" decoding="async"></figure>
             <div class="copy">
               <h3 class="h3">Updates</h3>
-              <p>Based on testing, here are the updates I'm making to the final prototype:</p>
+              <p>Based on testing, I made these updates to the final prototype:</p>
               <ul>
-                <li><strong>Rename "Plan your visit"</strong> to "Know before you go," so the button says what you'll find.</li>
-                <li><strong>Add a zoo map link</strong> to the homepage, next to the parking and visit info.</li>
-                <li><strong>Make the nav bar sticky</strong> so "Buy tickets" is always one click away, no matter how far you scroll.</li>
+                <li><strong>Renamed "Plan your visit"</strong> to "Know before you go," so the button says what you'll find.</li>
+                <li><strong>Made the nav bar sticky</strong> so "Buy tickets" is always one click away, no matter how far you scroll.</li>
+                <li><strong>Next up, a zoo map link</strong> on the homepage, next to the parking and visit info.</li>
               </ul>
             </div>
           </div>
